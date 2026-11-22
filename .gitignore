@@ -1,0 +1,23 @@
+# Video working & output folders
+Draft/
+Working/
+Finish/
+scratch/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Large campaign video/watermark assets & local Whisper models
+Asset/*.mp4
+Asset/*.mov
+Asset/*.mkv
+Asset/*.webm
+Asset/*.png
+Asset/*.jpg
+Asset/*.jpeg
+Asset/end_template/
+Asset/guides/
+Asset/models/

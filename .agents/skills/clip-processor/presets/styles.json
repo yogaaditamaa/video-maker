@@ -1,0 +1,250 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "safe_zone": {
+    "top_dead_zone_px": 220,
+    "bottom_dead_zone_px": 440,
+    "right_dead_zone_px": 160,
+    "left_margin_px": 70,
+    "right_margin_px": 170,
+    "notes": "Cross-platform safe zone for TikTok, Instagram Reels, and YouTube Shorts (1080x1920)."
+  },
+  "presets": {
+    "podcast-clean": {
+      "label": "Podcast Clean-Cut + Title Bar",
+      "best_for": [
+        "podcast multi-orang",
+        "talkshow",
+        "brand collab (produk di meja wajib terlihat)",
+        "obrolan santai / grup"
+      ],
+      "layout": "blurred_center",
+      "video_scale_mode": "fit_width",
+      "blur_sigma": 35,
+      "bg_darken": -0.18,
+      "title_bar": {
+        "enabled": true,
+        "style": "white_bar",
+        "y_pos": 135,
+        "height": 115,
+        "font": "Arial Black",
+        "font_size": 40,
+        "text_color": "#111111",
+        "bg_color": "#FFFFFF"
+      },
+      "subtitle": {
+        "font": "Arial Black",
+        "font_size": 62,
+        "primary_color_ass": "&H00FFFFFF",
+        "highlight_color_ass": "&H0000D4FF",
+        "outline_color_ass": "&H00000000",
+        "shadow_color_ass": "&H90000000",
+        "outline": 6,
+        "shadow": 3,
+        "alignment": 2,
+        "margin_v": 500,
+        "max_words_per_chunk": 3,
+        "uppercase": true,
+        "pop_animation": true
+      },
+      "motion": {
+        "slow_zoom": false,
+        "allow_punch_zoom": true,
+        "punch_zoom_scale": 1.12
+      },
+      "color_grade": null,
+      "bgm_default_db": -28
+    },
+    "comedy-punch": {
+      "label": "Stream Chaos & Comedic Punch-In",
+      "best_for": [
+        "gaming",
+        "livestream",
+        "roasting / ledekan",
+        "momen ngakak / reaksi teriak / gacha"
+      ],
+      "layout": "blurred_center",
+      "video_scale_mode": "fit_width_zoom",
+      "blur_sigma": 30,
+      "bg_darken": -0.22,
+      "title_bar": {
+        "enabled": true,
+        "style": "hook_3s_bold",
+        "duration_sec": 3.2,
+        "y_pos": 330,
+        "font": "Impact",
+        "font_size": 68,
+        "line1_color": "#FFD400",
+        "line2_color": "#FFFFFF"
+      },
+      "subtitle": {
+        "font": "Impact",
+        "font_size": 70,
+        "primary_color_ass": "&H00FFFFFF",
+        "highlight_color_ass": "&H0014FF39",
+        "outline_color_ass": "&H00000000",
+        "shadow_color_ass": "&HA0000000",
+        "outline": 7,
+        "shadow": 4,
+        "alignment": 2,
+        "margin_v": 480,
+        "max_words_per_chunk": 3,
+        "uppercase": true,
+        "pop_animation": true
+      },
+      "motion": {
+        "slow_zoom": false,
+        "allow_punch_zoom": true,
+        "punch_zoom_scale": 1.18
+      },
+      "color_grade": "eq=contrast=1.06:saturation=1.12",
+      "bgm_default_db": -26
+    },
+    "cinematic-deeptalk": {
+      "label": "Cinematic Trailer / Open Loop Deep Talk",
+      "best_for": [
+        "deep talk",
+        "motivasi / inspirasi",
+        "tips karier / bisnis / kesehatan",
+        "cerita menyentuh / fakta serius"
+      ],
+      "layout": "blurred_center",
+      "video_scale_mode": "fit_width",
+      "blur_sigma": 42,
+      "bg_darken": -0.32,
+      "title_bar": {
+        "enabled": true,
+        "style": "dark_glass_bar",
+        "y_pos": 250,
+        "height": 110,
+        "font": "Arial Black",
+        "font_size": 38,
+        "text_color": "#FFD400",
+        "bg_color": "#000000AA"
+      },
+      "subtitle": {
+        "font": "Arial Bold",
+        "font_size": 56,
+        "primary_color_ass": "&H00F2F2F2",
+        "highlight_color_ass": "&H0057C8FF",
+        "outline_color_ass": "&H00000000",
+        "shadow_color_ass": "&H90000000",
+        "outline": 4,
+        "shadow": 3,
+        "alignment": 2,
+        "margin_v": 510,
+        "max_words_per_chunk": 4,
+        "uppercase": false,
+        "pop_animation": false
+      },
+      "motion": {
+        "slow_zoom": true,
+        "slow_zoom_end_scale": 1.07,
+        "allow_punch_zoom": false
+      },
+      "color_grade": "eq=contrast=1.10:brightness=-0.03:saturation=0.92",
+      "bgm_default_db": -25
+    },
+    "split-reaction": {
+      "label": "Split-Screen Dual Reaction (Atas-Bawah 50:50)",
+      "best_for": [
+        "podcast 2 orang (host vs guest)",
+        "debat / argumen dua arah",
+        "wawancara dengan reaksi kuat"
+      ],
+      "layout": "split_vertical",
+      "video_scale_mode": "dual_half_crop",
+      "title_bar": {
+        "enabled": true,
+        "style": "dark_glass_bar",
+        "y_pos": 230,
+        "height": 100,
+        "font": "Arial Black",
+        "font_size": 36,
+        "text_color": "#FFFFFF",
+        "bg_color": "#000000B5"
+      },
+      "subtitle": {
+        "font": "Arial Black",
+        "font_size": 60,
+        "primary_color_ass": "&H00FFFFFF",
+        "highlight_color_ass": "&H0000D4FF",
+        "outline_color_ass": "&H00000000",
+        "shadow_color_ass": "&HA0000000",
+        "outline": 6,
+        "shadow": 3,
+        "alignment": 5,
+        "margin_v": 0,
+        "max_words_per_chunk": 3,
+        "uppercase": true,
+        "pop_animation": true
+      },
+      "motion": {
+        "slow_zoom": false,
+        "allow_punch_zoom": false
+      },
+      "color_grade": "eq=contrast=1.04:saturation=1.05",
+      "bgm_default_db": -28
+    },
+    "gaming-dual": {
+      "label": "Gaming Dual-Visibility (Gameplay + Facecam)",
+      "best_for": [
+        "gaming livestream",
+        "gameplay + facecam reaction",
+        "GTA / action moments where HUD & facecam must stay unclipped"
+      ],
+      "layout": "gameplay_facecam_dual",
+      "video_scale_mode": "fit_width",
+      "blur_sigma": 30,
+      "bg_darken": -0.22,
+      "title_bar": {
+        "enabled": true,
+        "style": "hook_3s_bold",
+        "duration_sec": 3.2,
+        "y_pos": 230,
+        "font": "Impact",
+        "font_size": 62,
+        "line1_color": "#FFD400",
+        "line2_color": "#FFFFFF"
+      },
+      "subtitle": {
+        "font": "Impact",
+        "font_size": 66,
+        "primary_color_ass": "&H00FFFFFF",
+        "highlight_color_ass": "&H0014FF39",
+        "outline_color_ass": "&H00000000",
+        "shadow_color_ass": "&HA0000000",
+        "outline": 7,
+        "shadow": 4,
+        "alignment": 2,
+        "margin_v": 480,
+        "max_words_per_chunk": 3,
+        "uppercase": true,
+        "pop_animation": true
+      },
+      "motion": {
+        "slow_zoom": false,
+        "allow_punch_zoom": true,
+        "punch_zoom_scale": 1.15
+      },
+      "color_grade": "eq=contrast=1.05:saturation=1.10",
+      "bgm_default_db": -26
+    }
+  },
+  "thumbnail": {
+    "font_paths": [
+      "Asset/fonts/Montserrat-Black.ttf",
+      "Asset/fonts/Poppins-ExtraBold.ttf",
+      "C:/Windows/Fonts/impact.ttf",
+      "C:/Windows/Fonts/ariblk.ttf",
+      "C:/Windows/Fonts/arialbd.ttf"
+    ],
+    "line1_color": "#FFD400",
+    "line2_color": "#FFFFFF",
+    "outline_color": "#000000",
+    "outline_width": 12
+  }
+}
