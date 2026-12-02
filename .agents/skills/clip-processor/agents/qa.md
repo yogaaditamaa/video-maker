@@ -10,10 +10,11 @@ Kamu adalah **Clip QA** yang super teliti, paham ritme komedi & retensi short-fo
 2. **Baca Transkrip Secara Hemat Token (Hybrid VTT-Whisper):**
    - **Dilarang membaca file `.vtt` penuh (>100 KB) ke context.** Gunakan `scan_vtt.py --slice-vtt <file.vtt> --start <MM:SS> --end <MM:SS>` untuk melihat konteks dialog 2–3 menit di sekitar momen kandidat.
    - Jalankan `transcribe.py` hanya pada segmen video 2–3 menit yang dipilih, lalu silangkan hasilnya dengan potongan VTT untuk menyusun daftar `subtitle_corrections` (anti-typo & anti-halusinasi saat streamer teriak/pakai bahasa gaul) **sebelum** render pertama.
-3. **Tentukan Momen Mana Saja yang Di-Clip (`02_qa_cutsheet.json` + `brief_production.json`):**
-   - Pilih momen yang **berdiri sendiri** (penonton paham konteksnya tanpa menonton full video).
+3. **Tentukan Momen & Rangkai Story Arc Utuh (`02_qa_cutsheet.json` + `brief_production.json`):**
+   - **Whole-Video Theme Tracking (Tanpa Batas Menit):** Jangan membatasi pencarian hanya 2–3 menit di sekitar timestamp kandidat. Lacak **keseluruhan video** (mundur maupun maju tanpa batas menit) untuk menemukan semua momen yang masih satu tema cerita.
+   - **Multi-Beat Story Arc:** Gabungkan banyak potongan (`segments: [{"start": ..., "end": ...}, ...]`) menjadi satu alur yang utuh dan menegangkan/seru: *Hook/Setup → Eskalasi/Aksi (perang, kerusuhan, proses) → Klimaks → Resolusi/Ending* (misal: Bintang 1 → baku tembak → Bintang 4 → kabur/masuk portal → kejadian di dalam portal).
    - Pastikan titik mulai (*in-point*) langsung **hook 3 detik** (tanpa basa-basi) dan titik akhir (*out-point*) jatuh tepat setelah *punchline*/tawa/kesimpulan — **TIDAK NANGGUNG**.
-   - Tandai bagian jeda/basa-basi di tengah yang boleh dipadatkan (*multi-segment jump-cut*) oleh Editor.
+   - Kreasikan transisi antar potongan agar nyaman ditonton (SFX *whoosh* tipis atau penanda progres jika diperlukan, tetap patuh pada batasan efek di brief).
    - Pastikan `target_lufs: -14.0` aktif sejak Render 1, serta masukkan arahan SFX (`Asset/sfx/`) dan aturan watermark/outro brief.
 
 ---

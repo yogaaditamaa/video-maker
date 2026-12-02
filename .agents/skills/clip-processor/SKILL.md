@@ -41,9 +41,11 @@ Skill ini menggerakkan **Tim AI Clipper (4 Role Spesialis)** secara hemat token 
    Setelah kandidat dipilih, unduh hanya segmen 2–3 menit terpilih dengan `yt-dlp --download-sections`.
 
 ### Tahap 1 — Pre-Production (Analyst → QA → Manager Pre-Render Sign-Off)
-1. **Analyst:** Klasifikasikan video, pilih preset dari [presets/styles.json](./presets/styles.json), rangkum aturan brief → `Working/<Project>/01_analysis.json`.
-2. **QA (Pre-Production):** Jalankan `transcribe.py` pada segmen kandidat, silangkan dengan `scan_vtt.py --slice-vtt` untuk membersihkan salah dengar/slang streamer (anti-halusinasi Whisper), lalu susun `02_qa_cutsheet.json` + `brief_production.json` (pastikan `target_lufs: -14.0`, watermark/outro sesuai brief, dan SFX terpasang).
-3. **Manager (Pre-Render Sign-Off):** Review singkat pilihan momen, judul hook, dan kesesuaian brief dalam bentuk teks *sebelum* Editor merender MP4 (mencegah render ulang yang boros).
+1. **Analyst:** Klasifikasikan video, pilih preset dari [presets/styles.json](./presets/styles.json), tentukan **durasi optimal platform** (jika brief tidak membatasi, Analyst/Manager berhak menentukan durasi terbaik, misal ~60 detik untuk Shorts/Reels/TikTok atau lebih panjang untuk story arc penuh), dan rangkum aturan brief → `Working/<Project>/01_analysis.json`.
+2. **QA (Pre-Production — Whole-Video Story Arc):**
+   - **Wajib merangkai Story Arc utuh (Multi-Beat Compilation):** Jangan hanya mengambil 1 potongan tunggal jika ceritanya terbentang di beberapa bagian video. Lacak **keseluruhan video** (tanpa batas mundur/maju berapa menit) untuk mengumpulkan semua beat yang masih satu tema (misal: *Awal Bintang 1 → Kerusuhan/Baku Tembak → Bintang 4 → Lolos/Masuk Portal → Kejadian di dalam Portal*).
+   - Jalankan `transcribe.py` pada segmen-segmen terpilih, silangkan dengan `scan_vtt.py --slice-vtt` untuk membersihkan salah dengar/slang streamer (anti-halusinasi Whisper), lalu susun `02_qa_cutsheet.json` + `brief_production.json` dengan `segments: [{"start": ..., "end": ...}, ...]` yang padat, `target_lufs: -14.0`, watermark/outro sesuai brief, dan SFX/transisi yang bikin betah nonton.
+3. **Manager (Pre-Render Sign-Off):** Review singkat pilihan momen, alur cerita (Setup → Eskalasi → Klimaks → Resolusi), judul hook, dan kesesuaian brief dalam bentuk teks *sebelum* Editor merender MP4 (mencegah render ulang yang boros).
 
 ### Tahap 2 — Eksekusi Editor (Script-First)
 Jalankan 1 perintah batch langsung (atau lewat subagent ringan `Model: "flash"`):
@@ -57,7 +59,12 @@ Jalankan 1 perintah batch langsung (atau lewat subagent ringan `Model: "flash"`)
 3. **Promosi ke `Finish/`:** Salin 3 file bersih final per klip ke `Finish/<Nama-Project>/<Folder Klip>/`:
    - `<JUDUL KLIP>.mp4`
    - `thumbnail.jpg`
-   - `caption.txt`
+   - `caption.txt` — **Standar Wajib Clickbait (Judul maks 100 karakter termasuk hashtag):**
+     ```text
+     JUDUL CLICKBAIT + HASHTAG (TOTAL <= 100 KARAKTER)
+
+     DESKRIPSI CLICKBAIT + HASHTAG
+     ```
 
 ---
 

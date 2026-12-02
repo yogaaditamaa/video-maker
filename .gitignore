@@ -21,3 +21,11 @@ Asset/*.jpeg
 Asset/end_template/
 Asset/guides/
 Asset/models/
+
+# Environment, logs, and OS/editor files
+.env
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

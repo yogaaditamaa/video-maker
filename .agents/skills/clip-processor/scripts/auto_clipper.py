@@ -306,7 +306,39 @@ def render_title_overlay_png(text: str, title_cfg: dict, thumb_cfg: dict, out_pn
     y_pos = int(title_cfg.get("y_pos", 135))
     max_text_w = canvas_w - 140
 
-    if style in {"white_bar", "dark_glass_bar"}:
+    if style == "white_card_red_bar":
+        font_size = int(title_cfg.get("font_size", 44))
+        font = load_font(font_paths, font_size)
+        pad_x = int(title_cfg.get("pad_x", 28))
+        pad_y = int(title_cfg.get("pad_y", 20))
+        accent_w = int(title_cfg.get("accent_w", 14))
+        x_pos = int(title_cfg.get("x_pos", 70))
+        max_card_w = canvas_w - x_pos - 70
+        lines = wrap_text_to_width(draw, text, font, max_card_w - accent_w - pad_x * 2)[:2]
+        line_h = int(font_size * 1.22)
+        max_tw = 0
+        for line in lines:
+            bbox = draw.textbbox((0, 0), line, font=font)
+            max_tw = max(max_tw, bbox[2] - bbox[0])
+        card_w = min(max_card_w, accent_w + pad_x * 2 + max_tw)
+        card_h = max(int(title_cfg.get("height", 84)), len(lines) * line_h + pad_y * 2)
+        bg_rgba = parse_hex_rgba(title_cfg.get("bg_color", "#FFFFFF"))
+        txt_rgba = parse_hex_rgba(title_cfg.get("text_color", "#111111"))
+        accent_rgba = parse_hex_rgba(title_cfg.get("accent_color", "#D61F26"))
+
+        # Subtle drop shadow + white card + red left accent bar
+        draw.rectangle([(x_pos + 4, y_pos + 4), (x_pos + card_w + 4, y_pos + card_h + 4)], fill=(0, 0, 0, 90))
+        draw.rectangle([(x_pos, y_pos), (x_pos + card_w, y_pos + card_h)], fill=bg_rgba)
+        draw.rectangle([(x_pos, y_pos), (x_pos + accent_w, y_pos + card_h)], fill=accent_rgba)
+
+        total_h = len(lines) * line_h
+        cur_y = y_pos + (card_h - total_h) // 2 - 2
+        tx = x_pos + accent_w + pad_x
+        for line in lines:
+            draw.text((tx, cur_y), line, font=font, fill=txt_rgba)
+            cur_y += line_h
+
+    elif style in {"white_bar", "dark_glass_bar"}:
         lines = wrap_text_to_width(draw, text.upper(), font, max_text_w)
         line_h = int(font_size * 1.25)
         bar_h = max(int(title_cfg.get("height", 110)), len(lines) * line_h + 36)
@@ -633,6 +665,15 @@ def build_base_layout_filter(
                 f",pad=iw+{2 * border_px}:ih+{2 * border_px}:{border_px}:{border_px}:{border_color}"
                 if border_px > 0 else ""
             )
+            if eff_scale_mode == "fullscreen_crop" or fc_cfg.get("gameplay_fullscreen"):
+                return (
+                    f"[0:v]split=2[gpsrc][fcsrc];"
+                    f"[gpsrc]scale={canvas_w}:{canvas_h}:force_original_aspect_ratio=increase,crop={canvas_w}:{canvas_h}[v_gp];"
+                    f"[fcsrc]crop={fc_w}:{fc_h}:{fc_x}:{fc_y},"
+                    f"scale={inner_max_w}:{inner_max_h}:force_original_aspect_ratio=decrease:flags=lanczos,"
+                    f"scale='trunc(iw/2)*2':'trunc(ih/2)*2'{border_filter}[fc];"
+                    f"[v_gp][fc]overlay={fc_x_expr}:{fc_y_out}[{out_label}]"
+                )
             return (
                 f"[0:v]split=3[bgsrc][fgsrc][fcsrc];"
                 f"[bgsrc]scale={canvas_w}:{canvas_h}:force_original_aspect_ratio=increase,crop={canvas_w}:{canvas_h},gblur=sigma={blur_sigma},eq=brightness={bg_dark}[bg];"
