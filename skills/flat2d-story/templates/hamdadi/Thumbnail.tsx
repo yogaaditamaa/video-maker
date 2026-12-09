@@ -49,6 +49,7 @@ export const Thumbnail: React.FC = () => {
   const highlight = (thumb as {highlight?: string}).highlight || '';
   const points = ((thumb as {points?: string[]}).points || []).slice(0, 3);
   const badge = ((thumb as {badge?: string}).badge || '').trim();
+  const kicker = ((thumb as {kicker?: string}).kicker || '').trim();
   return (
     <AbsoluteFill
       style={{
@@ -114,25 +115,77 @@ export const Thumbnail: React.FC = () => {
           top: 470,
         }}
       />
+      {/* baris atas (opsional — hanya kalau kicker diisi): label kategori
+          kiri + ikon server kanan, seperti strip atas referensi */}
+      {kicker ? (
+        <div
+          style={{
+            position: 'absolute',
+            top: 48,
+            left: 60,
+            right: 60,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
+          <div
+            style={{
+              color: H.yellow,
+              fontFamily: "'Poppins', sans-serif",
+              fontSize: 30,
+              fontWeight: 800,
+              letterSpacing: 4,
+            }}
+          >
+            {kicker}
+          </div>
+          <div style={{display: 'flex', flexDirection: 'column', gap: 5}}>
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                style={{
+                  width: 54,
+                  height: 16,
+                  borderRadius: 4,
+                  background: BLUE,
+                  border: `2px solid rgba(255,255,255,0.35)`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  paddingLeft: 6,
+                  gap: 4,
+                }}
+              >
+                <div
+                  style={{width: 6, height: 6, borderRadius: '50%', background: '#7DD3FC'}}
+                />
+                <div
+                  style={{width: 6, height: 6, borderRadius: '50%', background: '#7DD3FC'}}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
       {/* kuas biru: angka hook raksasa */}
       <div
         style={{
           position: 'absolute',
-          top: 170,
+          top: 150,
           left: 55,
           right: 55,
           background: BLUE,
           borderRadius: '255px 18px 225px 18px / 18px 225px 18px 255px',
           transform: 'rotate(-1.2deg)',
           textAlign: 'center',
-          padding: '36px 20px 30px',
+          padding: '30px 20px 26px',
         }}
       >
         <div
           style={{
             color: '#FFFFFF',
             fontFamily: "'Montserrat', 'Arial Black', Impact, sans-serif",
-            fontSize: 280,
+            fontSize: 260,
             fontWeight: 900,
             fontStyle: 'italic',
             lineHeight: 1,
@@ -157,7 +210,7 @@ export const Thumbnail: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 600,
+          top: 540,
           left: 120,
           right: 120,
           height: 18,
@@ -170,14 +223,14 @@ export const Thumbnail: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 660,
+          top: 590,
           left: 55,
           right: 55,
           background: '#FFFFFF',
           borderRadius: '18px 225px 18px 255px / 255px 18px 225px 18px',
           transform: 'rotate(0.8deg)',
           textAlign: 'center',
-          padding: '30px 24px',
+          padding: '26px 24px',
         }}
       >
         {thumb.title.map((line, i) => (
@@ -186,7 +239,7 @@ export const Thumbnail: React.FC = () => {
             style={{
               color: '#111111',
               fontFamily: "'Montserrat', 'Arial Black', Impact, sans-serif",
-              fontSize: 68,
+              fontSize: 64,
               fontWeight: 900,
               lineHeight: 1.2,
             }}
@@ -195,14 +248,15 @@ export const Thumbnail: React.FC = () => {
           </div>
         ))}
       </div>
-      {/* kartu foto BUKTI (opsional) */}
+      {/* kartu foto BUKTI (opsional) — crop lebar seperti baris ilustrasi
+          referensi (foto 4:3 di-crop cover ke ~2:1) */}
       {photo ? (
         <div
           style={{
             position: 'absolute',
-            top: 1000,
+            top: 850,
             left: '50%',
-            width: 700,
+            width: 780,
             transform: 'translateX(-50%)',
             background: '#131A2A',
             border: `2px solid ${H.border}`,
@@ -230,7 +284,13 @@ export const Thumbnail: React.FC = () => {
           </div>
           <img
             src={staticFile(photo)}
-            style={{width: '100%', display: 'block', borderRadius: 12}}
+            style={{
+              width: '100%',
+              height: 400,
+              objectFit: 'cover',
+              display: 'block',
+              borderRadius: 12,
+            }}
             alt={thumb.photoCaption || 'Bukti'}
           />
           {thumb.photoCaption ? (
@@ -249,7 +309,7 @@ export const Thumbnail: React.FC = () => {
         </div>
       ) : null}
       {/* poin ceklis hijau */}
-      <div style={{position: 'absolute', top: 1580, left: 60}}>
+      <div style={{position: 'absolute', top: 1380, left: 60}}>
         {points.map((point, i) => (
           <div key={i} style={{display: 'flex', alignItems: 'center', marginBottom: 18}}>
             <div
@@ -278,7 +338,7 @@ export const Thumbnail: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 1600,
+            top: 1390,
             right: 55,
             background: H.yellow,
             borderRadius: '50%',

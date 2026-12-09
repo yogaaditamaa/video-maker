@@ -32,10 +32,11 @@ Salinan struktur `src/` proyek MU Glazer ("Glazer Bikin MU Puasa Gelar
   (default posting — wipe, VO-first), `Thumbnail` (still 1080x1920,
   1 frame — data dari `thumbnail.json`).
 - `Thumbnail.tsx` + `thumbnail.json` — komposisi still thumbnail gaya
-  referensi Tamayo (kuas biru + kuas putih, kata kunci merah, poin
-  ceklis hijau, badge kuning, gelombang biru): angka hook raksasa putih
-  + judul hook (maks 2 baris) + kartu foto "BUKTI". Semua elemen statis
-  (tanpa spring — still di-render di frame 0). Render: `bash
+  referensi Tamayo (baris atas kicker + ikon server, kuas biru + kuas
+  putih, kata kunci merah, kartu foto BUKTI lebar, poin ceklis hijau,
+  badge kuning, gelombang biru): angka hook raksasa putih + judul hook
+  (maks 2 baris) + kartu foto "BUKTI". Semua elemen statis (tanpa spring
+  — still di-render di frame 0). Render: `bash
   <skill>/scripts/thumbnail.sh <project-dir> output/thumbnail.jpg`.
 - `fonts/` — Montserrat (Black normal + Italic) + Poppins (Bold +
   ExtraBold), OFL — font thumbnail, disalin `new-video.sh` ke

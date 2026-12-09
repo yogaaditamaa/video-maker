@@ -24,6 +24,12 @@
 >    Bold/ExtraBold — file di `templates/hamdadi/fonts/` (OFL),
 >    dimuat @font-face di `Thumbnail.tsx`, disalin `new-video.sh` ke
 >    `app/public/fonts/`.
+> 7. Layout thumbnail DISAMAKAN dengan referensi (9 Des 2026): ritme
+>    vertikal diukur dari referensi — baris atas (kicker kuning +
+>    ikon server) → kuas biru (angka 260) → garis kuning → kuas putih
+>    (judul 64) → kartu foto LEBAR (780, foto di-crop cover ~2:1) →
+>    poin ceklis + badge sejajar → gelombang biru. Field baru:
+>    `kicker` (opsional).
 > Aturan barunya ada di `skills/flat2d-story/SKILL.md` +
 > `references/hamdadi-dark-motion.md` (bagian "Progress bar + waktu di atas").
 

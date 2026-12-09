@@ -55,13 +55,15 @@ Cek:
 5. **Thumbnail:** buka `output/thumbnail-small.jpg` (270x480) — judul +
    angka masih kebaca? font-nya bener (angka miring Montserrat Black,
    judul Montserrat Black, body Poppins) — bukan sans-serif generik?
-   foto BUKTI tajam dan tidak ketutup? poin ceklis (maks 3, jujur dari
-   naskah) + badge kuning tidak bertumpuk atau ketutup foto? kata
-   highlight di kuas putih memang merah? tidak ada watermark, label
-   bagian (HOOK, PENUTUP, dst.), atau progress bar? Angka di thumbnail
-   = angka yang diucapkan di narasi? Kalau tidak lolos, perbaiki
-   `thumbnail.json` (pendekkan judul / ganti foto) lalu render ulang
-   still-nya — JANGAN render ulang MP4 untuk ini.
+   ritme layout-nya bener (baris atas → kuas biru → kuas putih → kartu
+   foto lebar → poin + badge → gelombang, tidak ada yang bertumpuk
+   atau ketutup)? foto BUKTI tajam dan tidak ketutup? poin ceklis
+   (maks 3, jujur dari naskah) + badge kuning tidak bertumpuk atau
+   ketutup foto? kata highlight di kuas putih memang merah? tidak ada
+   watermark, label bagian (HOOK, PENUTUP, dst.), atau progress bar?
+   Angka di thumbnail = angka yang diucapkan di narasi? Kalau tidak
+   lolos, perbaiki `thumbnail.json` (pendekkan judul / ganti foto) lalu
+   render ulang still-nya — JANGAN render ulang MP4 untuk ini.
 6. **Caption posting:** buka `output/caption.txt` — judul = judul video
    yang sudah ACC (maks 100 karakter)? hashtag 5-8, relevan dengan
    topik, tanpa tag generik (#fyp/#viral/#foryou), tanpa duplikat?

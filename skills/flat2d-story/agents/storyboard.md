@@ -68,8 +68,9 @@ bagian "Thumbnail").
 
 - **Pilih dari hook:** angka terbesar yang diucapkan di hook + judul hook
   (maks 2 baris, memancing tapi jujur) + satu kata kunci di judul yang
-  diwarnai merah (`highlight`) + satu foto bukti paling kuat. Diisi ke
-  `src/thumbnail.json` (`title`, `highlight`, `bigNumber`,
+  diwarnai merah (`highlight`) + satu foto bukti paling kuat + label
+  kategori (`kicker`, mis. "SEPAK BOLA" / "BISNIS"). Diisi ke
+  `src/thumbnail.json` (`kicker`, `title`, `highlight`, `bigNumber`,
   `bigNumberLabel`, `photo`, `photoCaption`).
 - **Poin ceklis (maks 3):** 3 hal yang dibahas video, JUJUR dari naskah
   (contoh MU: "Dibeli Pakai Utang", "Bunga > £1 Miliar", "8 Manajer

@@ -160,25 +160,31 @@ kuning, gelombang biru di bawah.
 
 - **Latar:** gradient navy `#050D1F → #0A1E42` + glow biru radial +
   garis diagonal tipis (putih 3-4%).
-- **Kuas biru:** angka hook raksasa PUTIH (font 280) + labelnya di bawah
-  (putih 38px) — di atas sapuan kuas biru `#1E7BFF` (border-radius
-  blob, miring -1,2°). Garis kuas kuning `#FFD400` di bawahnya.
-- **Kuas putih:** judul hook maks 2 baris, hitam tebal 68px, tengah —
-  kata kunci (`highlight` di thumbnail.json) diwarnai MERAH `#E11D2E`.
-- **Kartu foto "BUKTI":** lebar 700, tag kuning, caption di bawah foto.
+- **Baris atas (opsional):** label kategori kuning kiri (Poppins 800,
+  30px, tracking 4 — mis. "SEPAK BOLA") + ikon server kanan (3 bilah
+  biru). Hanya tampil kalau `kicker` diisi.
+- **Kuas biru:** angka hook raksasa PUTIH (font 260) + labelnya di bawah
+  (putih 36px) — di atas sapuan kuas biru `#1E7BFF` (border-radius
+  blob, miring -1,2°), y 150-514. Garis kuas kuning `#FFD400` di
+  bawahnya (y 540).
+- **Kuas putih:** judul hook maks 2 baris, hitam tebal 64px, tengah —
+  kata kunci (`highlight` di thumbnail.json) diwarnai MERAH `#E11D2E`,
+  y 590-789.
+- **Kartu foto "BUKTI":** lebar 780, foto di-crop cover ke ~2:1
+  (tinggi 400), tag kuning, caption di bawah foto, y 850-1282.
   Foto kosong (`photo: ""`) = thumbnail tanpa kartu foto.
 - **Poin ceklis:** maks 3 baris, lingkaran hijau `#22C55E` + teks putih
-  34px — isi 3 hal yang dibahas video (JUJUR, dari naskah).
+  34px — isi 3 hal yang dibahas video (JUJUR, dari naskah), y 1380.
 - **Badge kuning:** teks pendek (mis. "Fakta Mengejutkan!"), miring -4°,
-  kanan bawah. Opsional — kosongkan kalau tidak ada yang pas.
-- **Gelombang biru:** kurva `#1D4ED8` di bawah.
+  kanan bawah, y 1390. Opsional — kosongkan kalau tidak ada yang pas.
+- **Gelombang biru:** kurva `#1D4ED8` di bawah (y 1810-1920).
 - **Yang TIDAK ada:** watermark, label bagian (HOOK, PENUTUP, dst.),
   progress bar, caption. Thumbnail bukan frame video — jangan tempel
   elemen video ke sini.
-- **Data:** `src/thumbnail.json` — `title` (maks 2 baris), `highlight`
-  (opsional), `bigNumber`, `bigNumberLabel`, `photo` (path di
-  `public/photos/`), `photoCaption`, `points` (opsional, maks 3),
-  `badge` (opsional).
+- **Data:** `src/thumbnail.json` — `kicker` (opsional), `title` (maks
+  2 baris), `highlight` (opsional), `bigNumber`, `bigNumberLabel`,
+  `photo` (path di `public/photos/`), `photoCaption`, `points`
+  (opsional, maks 3), `badge` (opsional).
 - **Font (9 Des 2026 — disamakan dengan referensi Tamayo):** display =
   Montserrat Black — angka miring (Italic) di kuas biru, judul tegak di
   kuas putih; body = Poppins Bold/ExtraBold (label, caption foto, poin,
