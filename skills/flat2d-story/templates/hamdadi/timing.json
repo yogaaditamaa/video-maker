@@ -1,0 +1,122 @@
+{
+ "fps": 30,
+ "scenes": {
+  "S1": {
+   "start": 0,
+   "end": 256,
+   "frames": 256,
+   "lines": [
+    {
+     "id": "L01",
+     "speaker": "Narator",
+     "start": 24,
+     "frames": 208
+    }
+   ]
+  },
+  "S2": {
+   "start": 256,
+   "end": 519,
+   "frames": 263,
+   "lines": [
+    {
+     "id": "L02",
+     "speaker": "Narator",
+     "start": 280,
+     "frames": 215
+    }
+   ]
+  },
+  "S3": {
+   "start": 519,
+   "end": 768,
+   "frames": 249,
+   "lines": [
+    {
+     "id": "L03",
+     "speaker": "Narator",
+     "start": 543,
+     "frames": 201
+    }
+   ]
+  },
+  "S4": {
+   "start": 768,
+   "end": 1074,
+   "frames": 306,
+   "lines": [
+    {
+     "id": "L04",
+     "speaker": "Narator",
+     "start": 792,
+     "frames": 258
+    }
+   ]
+  },
+  "S5": {
+   "start": 1074,
+   "end": 1704,
+   "frames": 630,
+   "lines": [
+    {
+     "id": "L05",
+     "speaker": "Narator",
+     "start": 1098,
+     "frames": 270
+    },
+    {
+     "id": "L06",
+     "speaker": "Narator",
+     "start": 1386,
+     "frames": 294
+    }
+   ]
+  },
+  "S6": {
+   "start": 1704,
+   "end": 2109,
+   "frames": 405,
+   "lines": [
+    {
+     "id": "L07",
+     "speaker": "Narator",
+     "start": 1728,
+     "frames": 357
+    }
+   ]
+  },
+  "S7": {
+   "start": 2109,
+   "end": 2394,
+   "frames": 285,
+   "lines": [
+    {
+     "id": "L08",
+     "speaker": "Narator",
+     "start": 2133,
+     "frames": 237
+    }
+   ]
+  },
+  "S8": {
+   "start": 2394,
+   "end": 3069,
+   "frames": 675,
+   "lines": [
+    {
+     "id": "L09",
+     "speaker": "Narator",
+     "start": 2418,
+     "frames": 260
+    },
+    {
+     "id": "L10",
+     "speaker": "Narator",
+     "start": 2696,
+     "frames": 337
+    }
+   ]
+  }
+ },
+ "totalFrames": 3069
+}

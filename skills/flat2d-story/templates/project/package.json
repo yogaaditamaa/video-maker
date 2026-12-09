@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547"
+  },
+  "description": "Satu film narasi motion-graphics 2D vertikal 9:16 dari skill flat2d-story. Salin isi templates/hamdadi ke src/ dan public/audio ke public/, lalu npm install.",
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "name": "flat2d-story-film",
+  "private": true,
+  "scripts": {
+    "render": "remotion render src/index.ts TemplateFilm output/TemplateFilm.mp4 --codec=h264 --audio-codec=aac",
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit"
+  },
+  "version": "1.0.0"
+}

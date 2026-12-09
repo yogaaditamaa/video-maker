@@ -39,3 +39,8 @@ Asset/models/
 Thumbs.db
 .vscode/
 .idea/
+
+# Worked example inside flat2d-story is part of the skill, not a work zone
+!skills/flat2d-story/projects/
+!skills/flat2d-story/projects/contoh-mu-glazer/
+!skills/flat2d-story/projects/contoh-mu-glazer/*

@@ -1,6 +1,6 @@
 # Video Maker (`video-maker`)
 
-Repo studio untuk skill-skill video Tamayo — saat ini baru ada 1 skill: `clip-processor`.
+Repo studio untuk skill-skill video Tamayo — saat ini ada 2 skill: `clip-processor` dan `flat2d-story`.
 Struktur repo: skill jadi unit mandiri di `skills/`, kode bersama di root, folder kerja di-ignore git.
 
 > **Render-sekali:** tiap klip di-render HANYA SEKALI (klip finale), setelah rencana teks
@@ -27,7 +27,8 @@ Struktur repo: skill jadi unit mandiri di `skills/`, kode bersama di root, folde
 
 ```
 skills/
-└── clip-processor/   # klip short-form (TikTok, Reels, Shorts)
+├── clip-processor/   # klip short-form (TikTok, Reels, Shorts)
+└── flat2d-story/     # video narasi motion-graphics 2D gelap (topik berat)
 ```
 
 `clip-processor` — pipeline produksi klip short-form berbasis **Lean 4-Role Pipeline**
@@ -37,6 +38,14 @@ Analyst memberi **skor viral** ke tiap kandidat momen; QA memverifikasi kutipan 
 transkrip dan mengaudit rencana (teks + stills) sebelum render.
 Skill baru nantinya tinggal tambah folder sendiri di `skills/` (mis. `skills/nama-skill-baru/`).
 
+`flat2d-story` — pipeline produksi video narasi motion-graphics 2D latar gelap
+untuk topik berat / serius (bisnis, sejarah klub, skandal): naskah narasi 10 baris
+satu suara (Saos Cocol), caption kata-per-kata (Whisper + naskah), storyboard
+8 scene mockup UI + grafik + foto bukti, QA stills dulu, render final SEKALI.
+Dibangun dari video "Glazer Bikin MU Puasa Gelar 13 Tahun". Aturan keras: VO
+tidak pernah di-duck, TIDAK ADA transisi flash, tiap SFX wajib punya sebab visual.
+Lihat `skills/flat2d-story/SKILL.md`.
+
 ## 3. Struktur Folder Workspace
 
 Workspace dipisahkan jadi 3 zona — biar core skill tetap
@@ -45,7 +54,8 @@ bersih dan hasil video terkumpul di satu tempat:
 ```
 video-maker/
 ├── skills/              # Source of truth skill (git-tracked)
-│   └── clip-processor/  #   SKILL.md, agents/, presets/, scripts/
+│   ├── clip-processor/  #   SKILL.md, agents/, presets/, scripts/
+│   └── flat2d-story/    #   SKILL.md, agents/, presets/, scripts/, templates/, references/
 ├── audio-engine/        # Kode audio bersama (sfx_gen.py)
 ├── scripts/             # Helper bersama: sync-skills.ps1, extract_stills.py
 ├── Asset/               # Aset bersama (jangan ikut ke-update pas update skill)

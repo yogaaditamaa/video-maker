@@ -1,0 +1,136 @@
+{
+  "canvas": {
+    "fps": 30,
+    "height": 1920,
+    "width": 1080
+  },
+  "safe_zone": {
+    "bottom_dead_zone_px": 440,
+    "notes": "Zona mati UI TikTok / Reels / Shorts di kanvas 1080x1920. Jangan taruh teks atau wajah penting di sini.",
+    "top_dead_zone_px": 220
+  },
+  "presets": {
+    "hamdadi-dark-motion": {
+      "label": "Dark Motion Graphics ala @hamdadi.ngoprek",
+      "example": "@hamdadi.ngoprek — 'Bikin motion graphic tanpa aplikasi edit, cukup chat ke Claude' (1:02, 9:16): latar gelap, pil kuning STEP, caption kata-per-kata highlight merah-marun, mockup UI digambar, kursor klik",
+      "best_for": [
+        "topik berat / serius (bisnis, sejarah klub, skandal)",
+        "penjelasan angka besar yang harus nempel",
+        "video dengan banyak momen visual per scene"
+      ],
+      "visual": "Motion graphics 2D flat di latar gelap (hitam/charcoal). Tanpa karakter manusia. Yang bergerak: kursor putih, mockup UI, counter angka, grafik batang, kartu-kartu. Kamera statis, hard cut per langkah.",
+      "colors": {
+        "background": "Hitam pekat #0A0A0C, gradasi ke charcoal #141417",
+        "panel": "Kartu gelap #1B1B1F, border #2E2E36",
+        "yellow": "Kuning cerah #FFD400 untuk pil STEP, label, dan angka kunci",
+        "maroon": "Merah-marun #8B1A1A untuk highlight kata di caption",
+        "red": "Merah #EF4444 untuk uang keluar / hal negatif",
+        "green": "Hijau #22C55E untuk toggle ON / stempel LUNAS",
+        "gold": "Emas #C9A227 untuk kotak instruksi",
+        "text": "Putih tebal, huruf kapital untuk judul dan caption"
+      },
+      "components": [
+        "StepPill — pil kuning 'STEP n' + counter 'n/8' + tag adegan",
+        "SceneTitle — judul adegan besar putih ALL CAPS 1-2 baris",
+        "Caption — caption kata-per-kata di bawah (kata terbaru highlight blok merah-marun), timestamp dari Whisper + teks naskah",
+        "GoldBox — kotak instruksi berbingkai emas",
+        "PhotoCardDark — kartu foto asli berbingkai gelap + tag 'BUKTI' kuning",
+        "Cursor — kursor panah putih yang bergerak dan klik tombol/toggle",
+        "Panel + KVRow — mockup UI digambar (kwitansi, kartu cicilan, dsb.)",
+        "Counter — angka menghitung naik mengikuti narasi",
+        "BarRow — grafik batang horizontal animasi",
+        "ManagerSlot / TrophyRow / Stamp / Toggle / FlowDiagram / StadiumCutaway — komponen visual per topik",
+        "ProgressBar — bar tipis kuning + teks waktu \"M:SS / M:SS\" di atas, loading 0 → habis (frame-driven, selalu tampil di semua komposisi)"
+      ],
+      "on_screen_text": "SANGAT DOMINAN — judul adegan besar + caption kata-per-kata mengikuti narasi (ALL CAPS, kata kunci highlight marun). Angka besar di layar harus sama dengan yang diucapkan.",
+      "pacing": "Satu langkah = satu scene. Tiap scene punya 3-6 visual beat (counter, kartu, grafik, foto, stempel) yang muncul berurutan mengikuti narasi. Kamera statis, hard cut antar scene.",
+      "rules": [
+        "Latar selalu gelap — jangan pakai latar terang/krem di preset ini",
+        "Satu narator saja, bahasa Indonesia santai",
+        "Mockup UI digambar ulang sebagai komponen — bukan screenshot",
+        "Jangan pakai logo/crest resmi atau wajah asli yang digambar persis — figur generik + foto asli sebagai kartu 'BUKTI'",
+        "Caption kata-per-kata WAJIB pakai timestamp kata asli (Whisper) + teks naskah yang benar — jangan pakai transkrip Whisper mentah (banyak salah dengar)",
+        "Angka di layar harus sama dengan yang diucapkan narasi",
+        "Cek judul terpanjang di still full-res sebelum delivery — font full-res lebih lebar dari preview 0,5x",
+        "Jangan tampilkan label bagian (HOOK, PENUTUP, dst.) di layar — penanda internal produksi saja",
+        "Progress bar + waktu di atas SELALU tampil (bar kuning + \"M:SS / M:SS\", 0 → habis)"
+      ],
+      "audio": "Satu voiceover Indonesia saja (narasi). Tanpa lagu berlisensi; SFX klik/pop halus opsional."
+    }
+  },
+  "thumbnail": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "layout": {
+      "big_number": {
+        "font_size": 300,
+        "weight": 900,
+        "color": "#FFD400",
+        "top": 190
+      },
+      "big_number_label": {
+        "font_size": 40,
+        "weight": 800,
+        "color": "#A0A0B0",
+        "letter_spacing": 3
+      },
+      "title": {
+        "font_size": 76,
+        "weight": 900,
+        "color": "#FFFFFF",
+        "max_lines": 2,
+        "top": 760
+      },
+      "photo_card": {
+        "width": 700,
+        "top": 1100,
+        "label": "BUKTI"
+      },
+      "gold_bar": {
+        "bottom": 72,
+        "height": 8
+      }
+    },
+    "rules": [
+      "Satu still 1080x1920 per video — judul hook + angka terbesar + foto BUKTI.",
+      "Tanpa watermark, tanpa label bagian (HOOK, PENUTUP, dst.), tanpa progress bar.",
+      "Angka di thumbnail = angka yang diucapkan di narasi.",
+      "QA keterbacaan di 270x480 sebelum kirim."
+    ]
+  },
+  "caption": {
+    "format": [
+      "judul posting",
+      "hashtag (satu baris, dipisah spasi)",
+      "CTA opsional"
+    ],
+    "title": {
+      "max_chars": 100,
+      "source": "judul video yang sudah ACC"
+    },
+    "hashtags": {
+      "min": 5,
+      "max": 8,
+      "order": "paling spesifik ke umum",
+      "banned": [
+        "#fyp",
+        "#viral",
+        "#foryou",
+        "#trending",
+        "#explore",
+        "#reels"
+      ]
+    },
+    "cta": {
+      "max_chars": 120,
+      "optional": true
+    },
+    "rules": [
+      "Caption posting BEDA dengan caption bakar (subtitle kata-per-kata di dalam video).",
+      "Judul posting = judul video — jangan klaim hal berbeda dari isi video.",
+      "Jangan edit caption.txt langsung — file itu hasil scripts/make-caption.py."
+    ]
+  }
+}
