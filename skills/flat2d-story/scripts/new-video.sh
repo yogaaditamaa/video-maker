@@ -18,6 +18,11 @@ mkdir -p "$TARGET/app"
 cp -r "$SKILL/templates/project/"* "$TARGET/app/"
 cp -r "$SKILL/templates/hamdadi/"* "$TARGET/app/src/"
 rm -f "$TARGET/app/src/README.md"  # panduan adaptasi, bukan file source
+# Font thumbnail (Montserrat + Poppins, OFL) pindah ke public/fonts —
+# staticFile() di Thumbnail.tsx membacanya dari sana, bukan dari src/.
+rm -rf "$TARGET/app/src/fonts"
+mkdir -p "$TARGET/app/public/fonts"
+cp "$SKILL/templates/hamdadi/fonts/"*.ttf "$TARGET/app/public/fonts/"
 cp "$SKILL/templates/film-2d/SCRIPT.md" "$TARGET/SCRIPT.md"
 cp "$SKILL/templates/film-2d/NOTES.md" "$TARGET/NOTES.md"
 

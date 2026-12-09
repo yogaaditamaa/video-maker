@@ -179,6 +179,15 @@ kuning, gelombang biru di bawah.
   (opsional), `bigNumber`, `bigNumberLabel`, `photo` (path di
   `public/photos/`), `photoCaption`, `points` (opsional, maks 3),
   `badge` (opsional).
+- **Font (9 Des 2026 — disamakan dengan referensi Tamayo):** display =
+  Montserrat Black — angka miring (Italic) di kuas biru, judul tegak di
+  kuas putih; body = Poppins Bold/ExtraBold (label, caption foto, poin,
+  badge, tag BUKTI). File di `templates/hamdadi/fonts/` (OFL, boleh
+  masuk git), dimuat `@font-face` via `staticFile('fonts/...')` di
+  `Thumbnail.tsx`; `new-video.sh` menyalinnya ke `app/public/fonts/`.
+  Jangan ganti ke sans-serif generik. Fallback kalau file hilang:
+  'Arial Black', Impact, sans-serif — tapi itu BUKAN hasil yang
+  diharapkan, QA harus menangkapnya.
 - **Implementasi:** komposisi `Thumbnail` di `src/Thumbnail.tsx`
   (SEMUA elemen statis — tanpa spring, karena still di-render di frame 0;
   komponen animasi TIDAK dipakai di sini), didaftarkan di `Root.tsx`

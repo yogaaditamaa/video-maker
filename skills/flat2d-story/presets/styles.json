@@ -133,7 +133,13 @@
       "Angka di thumbnail = angka yang diucapkan di narasi.",
       "Poin ceklis jujur dari naskah, maks 3.",
       "QA keterbacaan di 270x480 sebelum kirim."
-    ]
+    ],
+    "fonts": {
+      "display": "Montserrat Black (weight 900) — angka miring Italic di kuas biru, judul tegak di kuas putih",
+      "body": "Poppins Bold (700) / ExtraBold (800) — label, caption foto, poin ceklis, badge, tag BUKTI",
+      "files": "templates/hamdadi/fonts/ (OFL, boleh masuk git) — Montserrat.ttf, Montserrat-Italic.ttf, Poppins-Bold.ttf, Poppins-ExtraBold.ttf",
+      "fallback": "'Arial Black', Impact, sans-serif (BUKAN hasil yang diharapkan — QA harus menangkapnya)"
+    }
   },
   "caption": {
     "format": [

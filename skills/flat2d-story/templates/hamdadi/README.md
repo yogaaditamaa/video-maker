@@ -37,6 +37,9 @@ Salinan struktur `src/` proyek MU Glazer ("Glazer Bikin MU Puasa Gelar
   + judul hook (maks 2 baris) + kartu foto "BUKTI". Semua elemen statis
   (tanpa spring — still di-render di frame 0). Render: `bash
   <skill>/scripts/thumbnail.sh <project-dir> output/thumbnail.jpg`.
+- `fonts/` — Montserrat (Black normal + Italic) + Poppins (Bold +
+  ExtraBold), OFL — font thumbnail, disalin `new-video.sh` ke
+  `app/public/fonts/`. Jangan hapus (lihat `fonts/README.md`).
 - `scenes.tsx` — **CONTOH 8 scene MU — GANTI dengan scene topik baru.**
   Ini contoh cara memakai komponen `hamdadi.tsx` per scene (3-6 visual
   beat per scene, pop-in berurutan mengikuti narasi). Jangan pakai isinya

@@ -19,6 +19,11 @@
 >    — angka putih di kuas biru, judul di kuas putih (kata kunci merah),
 >    + poin ceklis hijau + badge kuning + gelombang biru. Data baru di
 >    thumbnail.json: `highlight`, `points`, `badge`.
+> 6. Font thumbnail DISAMAKAN dengan referensi (9 Des 2026): display =
+>    Montserrat Black (angka miring Italic, judul tegak), body = Poppins
+>    Bold/ExtraBold — file di `templates/hamdadi/fonts/` (OFL),
+>    dimuat @font-face di `Thumbnail.tsx`, disalin `new-video.sh` ke
+>    `app/public/fonts/`.
 > Aturan barunya ada di `skills/flat2d-story/SKILL.md` +
 > `references/hamdadi-dark-motion.md` (bagian "Progress bar + waktu di atas").
 

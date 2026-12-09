@@ -53,10 +53,20 @@ export const Thumbnail: React.FC = () => {
     <AbsoluteFill
       style={{
         background: `linear-gradient(180deg, ${NAVY_TOP} 0%, ${NAVY_BOTTOM} 100%)`,
-        fontFamily: 'sans-serif',
+        fontFamily: "'Poppins', sans-serif",
         overflow: 'hidden',
       }}
     >
+      {/* Font thumbnail (9 Des 2026 — disamakan dengan referensi Tamayo):
+          display = Montserrat Black (miring untuk angka), body = Poppins.
+          File di public/fonts/ (OFL, boleh didistribusikan), dimuat via
+          @font-face — jangan ganti ke sans-serif generik. */}
+      <style>{`
+        @font-face { font-family: 'Montserrat'; src: url(${staticFile('fonts/Montserrat.ttf')}) format('truetype'); font-weight: 100 900; font-style: normal; }
+        @font-face { font-family: 'Montserrat'; src: url(${staticFile('fonts/Montserrat-Italic.ttf')}) format('truetype'); font-weight: 100 900; font-style: italic; }
+        @font-face { font-family: 'Poppins'; src: url(${staticFile('fonts/Poppins-Bold.ttf')}) format('truetype'); font-weight: 700; font-style: normal; }
+        @font-face { font-family: 'Poppins'; src: url(${staticFile('fonts/Poppins-ExtraBold.ttf')}) format('truetype'); font-weight: 800; font-style: normal; }
+      `}</style>
       {/* glow biru + garis diagonal */}
       <div
         style={{
@@ -118,12 +128,22 @@ export const Thumbnail: React.FC = () => {
           padding: '36px 20px 30px',
         }}
       >
-        <div style={{color: '#FFFFFF', fontSize: 280, fontWeight: 900, lineHeight: 1}}>
+        <div
+          style={{
+            color: '#FFFFFF',
+            fontFamily: "'Montserrat', 'Arial Black', Impact, sans-serif",
+            fontSize: 280,
+            fontWeight: 900,
+            fontStyle: 'italic',
+            lineHeight: 1,
+          }}
+        >
           {thumb.bigNumber}
         </div>
         <div
           style={{
             color: 'rgba(255,255,255,0.9)',
+            fontFamily: "'Poppins', sans-serif",
             fontSize: 38,
             fontWeight: 800,
             letterSpacing: 3,
@@ -163,7 +183,13 @@ export const Thumbnail: React.FC = () => {
         {thumb.title.map((line, i) => (
           <div
             key={i}
-            style={{color: '#111111', fontSize: 68, fontWeight: 900, lineHeight: 1.2}}
+            style={{
+              color: '#111111',
+              fontFamily: "'Montserrat', 'Arial Black', Impact, sans-serif",
+              fontSize: 68,
+              fontWeight: 900,
+              lineHeight: 1.2,
+            }}
           >
             {renderLine(line, highlight)}
           </div>
