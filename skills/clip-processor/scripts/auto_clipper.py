@@ -15,18 +15,26 @@ import tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-def _resolve_bin(env_key: str, exe_name: str, fallback_win_path: str) -> str:
+def _resolve_bin(env_key: str, exe_name: str) -> str:
+    """Resolve an external binary without drive-letter paths.
+
+    Order: $ENV_VAR -> PATH (shutil.which) -> tools/ffmpeg/bin/ (repo-relative) -> bare name.
+    """
     env_val = os.environ.get(env_key)
     if env_val and Path(env_val).exists():
         return env_val
-    if Path(fallback_win_path).exists():
-        return fallback_win_path
     found = shutil.which(exe_name)
-    return found if found else exe_name
+    if found:
+        return found
+    bundled_name = exe_name if os.name != "nt" or exe_name.lower().endswith(".exe") else exe_name + ".exe"
+    bundled = Path("tools") / "ffmpeg" / "bin" / bundled_name
+    if bundled.exists():
+        return str(bundled)
+    return exe_name
 
 
-FFMPEG_BIN = _resolve_bin("FFMPEG_BIN", "ffmpeg", r"E:\APPS\FFmpeg\ffmpeg-9.1-full_build\bin\ffmpeg.exe")
-FFPROBE_BIN = _resolve_bin("FFPROBE_BIN", "ffprobe", r"E:\APPS\FFmpeg\ffmpeg-9.1-full_build\bin\ffprobe.exe")
+FFMPEG_BIN = _resolve_bin("FFMPEG_BIN", "ffmpeg")
+FFPROBE_BIN = _resolve_bin("FFPROBE_BIN", "ffprobe")
 ASSET_DIR = Path("Asset")
 SFX_DIR = ASSET_DIR / "sfx"
 BGM_DIR = ASSET_DIR / "bgm"
@@ -299,7 +307,7 @@ def render_title_overlay_png(text: str, title_cfg: dict, thumb_cfg: dict, out_pn
     img = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     style = title_cfg.get("style", "white_bar")
-    font_paths = thumb_cfg.get("font_paths", ["C:/Windows/Fonts/ariblk.ttf", "C:/Windows/Fonts/impact.ttf", "C:/Windows/Fonts/arialbd.ttf"])
+    font_paths = thumb_cfg.get("font_paths", ["Asset/fonts/Montserrat-Black.ttf", "Asset/fonts/Poppins-ExtraBold.ttf", "Asset/fonts/impact.ttf", "Asset/fonts/ariblk.ttf", "Asset/fonts/arialbd.ttf"])
     font_size = int(title_cfg.get("font_size", 40))
     font = load_font(font_paths, font_size)
 
@@ -390,7 +398,7 @@ def render_hook_thumbnail_from_image(base_image_path: Path, thumb_out: Path, lin
     img = Image.open(base_image_path).convert("RGBA")
     w, h = img.size
     draw = ImageDraw.Draw(img)
-    font_paths = thumb_cfg.get("font_paths", ["C:/Windows/Fonts/impact.ttf", "C:/Windows/Fonts/ariblk.ttf", "C:/Windows/Fonts/arialbd.ttf"])
+    font_paths = thumb_cfg.get("font_paths", ["Asset/fonts/Montserrat-Black.ttf", "Asset/fonts/Poppins-ExtraBold.ttf", "Asset/fonts/impact.ttf", "Asset/fonts/ariblk.ttf", "Asset/fonts/arialbd.ttf"])
     stroke_w = int(thumb_cfg.get("outline_width", 12))
     col1 = parse_hex_rgba(thumb_cfg.get("line1_color", "#FFD400"))
     col2 = parse_hex_rgba(thumb_cfg.get("line2_color", "#FFFFFF"))
@@ -1460,7 +1468,7 @@ def process_brief_json(brief_file):
     data = json.loads(brief_path.read_text(encoding="utf-8"))
 
     project_name = data.get("project_name", "General")
-    output_root = Path(data.get("output_root", "Finish"))
+    output_root = Path(data.get("output_root", "outputs"))
     base_finish_dir = output_root / project_name
 
     default_preset = data.get("preset", "podcast-clean")
@@ -1507,7 +1515,7 @@ def process_brief_json(brief_file):
         input_video = clip["input_video"] if "input_video" in clip else data.get("input_video")
 
         if input_video and ("youtube.com" in input_video or "youtu.be" in input_video):
-            draft_folder = Path("Draft") / project_name
+            draft_folder = Path("projects") / project_name / "source"
             draft_folder.mkdir(parents=True, exist_ok=True)
             downloaded_file = draft_folder / f"source_{idx}.mp4"
             if not downloaded_file.exists():

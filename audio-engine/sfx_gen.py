@@ -1,7 +1,10 @@
 """
-Generate starter synthesized SFX files in Asset/sfx/ so the Clip Editor
-has clean baseline sound effects ready out-of-the-box.
+Shared audio engine: generate starter synthesized SFX files in Asset/sfx/
+so the Clip Editor has clean baseline sound effects ready out-of-the-box.
 Users can replace or add their own .mp3 / .wav files in Asset/sfx/ anytime.
+
+Run from repo root:
+  python audio-engine/sfx_gen.py
 """
 import math
 import struct

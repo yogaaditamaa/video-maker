@@ -238,9 +238,9 @@
     "font_paths": [
       "Asset/fonts/Montserrat-Black.ttf",
       "Asset/fonts/Poppins-ExtraBold.ttf",
-      "C:/Windows/Fonts/impact.ttf",
-      "C:/Windows/Fonts/ariblk.ttf",
-      "C:/Windows/Fonts/arialbd.ttf"
+      "Asset/fonts/impact.ttf",
+      "Asset/fonts/ariblk.ttf",
+      "Asset/fonts/arialbd.ttf"
     ],
     "line1_color": "#FFD400",
     "line2_color": "#FFFFFF",

@@ -1,7 +1,6 @@
-# Video working & output folders
-Draft/
-Working/
-Finish/
+# Video working & output folders (HKA-style work zones)
+projects/
+outputs/
 scratch/
 
 # Python cache
@@ -9,6 +8,17 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# Local ffmpeg bundle (optional, repo-relative fallback)
+tools/
+
+# Generated Antigravity sync copy (source of truth is skills/)
+.agents/
+
+# Local Windows system fonts copied into Asset/fonts/ (not redistributed via git)
+Asset/fonts/impact.ttf
+Asset/fonts/ariblk.ttf
+Asset/fonts/arialbd.ttf
 
 # Large campaign video/watermark assets & local Whisper models
 Asset/*.mp4
@@ -29,5 +39,3 @@ Asset/models/
 Thumbs.db
 .vscode/
 .idea/
-# Generated Antigravity sync copy (source of truth is skills/)
-.agents/

@@ -19,18 +19,26 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageStat
 
 
-def _resolve_bin(env_key: str, exe_name: str, fallback_win_path: str) -> str:
+def _resolve_bin(env_key: str, exe_name: str) -> str:
+    """Resolve an external binary without drive-letter paths.
+
+    Order: $ENV_VAR -> PATH (shutil.which) -> tools/ffmpeg/bin/ (repo-relative) -> bare name.
+    """
     env_val = os.environ.get(env_key)
     if env_val and Path(env_val).exists():
         return env_val
-    if Path(fallback_win_path).exists():
-        return fallback_win_path
     found = shutil.which(exe_name)
-    return found if found else exe_name
+    if found:
+        return found
+    bundled_name = exe_name if os.name != "nt" or exe_name.lower().endswith(".exe") else exe_name + ".exe"
+    bundled = Path("tools") / "ffmpeg" / "bin" / bundled_name
+    if bundled.exists():
+        return str(bundled)
+    return exe_name
 
 
-FFMPEG_BIN = _resolve_bin("FFMPEG_BIN", "ffmpeg", r"E:\APPS\FFmpeg\ffmpeg-9.1-full_build\bin\ffmpeg.exe")
-FFPROBE_BIN = _resolve_bin("FFPROBE_BIN", "ffprobe", r"E:\APPS\FFmpeg\ffmpeg-9.1-full_build\bin\ffprobe.exe")
+FFMPEG_BIN = _resolve_bin("FFMPEG_BIN", "ffmpeg")
+FFPROBE_BIN = _resolve_bin("FFPROBE_BIN", "ffprobe")
 
 
 def probe_video(video_path: Path):
@@ -221,9 +229,19 @@ def build_contact_sheet(video_path: Path, duration: float, sfx_events: list, out
     sheet = Image.new("RGB", (cell_w * cols, cell_h * rows), (18, 18, 18))
     draw_sheet = ImageDraw.Draw(sheet)
 
-    try:
-        font = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 19)
-    except Exception:
+    font = None
+    _windir = os.environ.get("WINDIR") or os.environ.get("SystemRoot")
+    _font_candidates = [Path("Asset") / "fonts" / "arialbd.ttf", Path("Asset") / "fonts" / "impact.ttf"]
+    if _windir:
+        _font_candidates.append(Path(_windir) / "Fonts" / "arialbd.ttf")
+    for _candidate in _font_candidates:
+        try:
+            if _candidate.exists():
+                font = ImageFont.truetype(str(_candidate), 19)
+                break
+        except Exception:
+            continue
+    if font is None:
         font = ImageFont.load_default()
 
     sampled_meta = []

@@ -17,17 +17,25 @@ import sys
 from pathlib import Path
 
 
-def _resolve_bin(env_key: str, exe_name: str, fallback_win_path: str) -> str:
+def _resolve_bin(env_key: str, exe_name: str) -> str:
+    """Resolve an external binary without drive-letter paths.
+
+    Order: $ENV_VAR -> PATH (shutil.which) -> tools/ffmpeg/bin/ (repo-relative) -> bare name.
+    """
     env_val = os.environ.get(env_key)
     if env_val and Path(env_val).exists():
         return env_val
-    if Path(fallback_win_path).exists():
-        return fallback_win_path
     found = shutil.which(exe_name)
-    return found if found else exe_name
+    if found:
+        return found
+    bundled_name = exe_name if os.name != "nt" or exe_name.lower().endswith(".exe") else exe_name + ".exe"
+    bundled = Path("tools") / "ffmpeg" / "bin" / bundled_name
+    if bundled.exists():
+        return str(bundled)
+    return exe_name
 
 
-FFMPEG_BIN = _resolve_bin("FFMPEG_BIN", "ffmpeg", r"E:\APPS\FFmpeg\ffmpeg-9.1-full_build\bin\ffmpeg.exe")
+FFMPEG_BIN = _resolve_bin("FFMPEG_BIN", "ffmpeg")
 MODELS_DIR = Path("Asset") / "models"
 
 

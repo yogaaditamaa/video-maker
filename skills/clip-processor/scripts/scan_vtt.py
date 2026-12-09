@@ -5,10 +5,10 @@ multi-megabyte raw transcripts into the AI context window.
 
 Usage:
   1. Scan directory for Top viral candidate windows & heatmap peaks:
-     python scan_vtt.py --dir Draft/MyProject --top 10 --window 90
+     python scan_vtt.py --dir projects/<slug>/source --top 10 --window 90
 
   2. Slice ONLY a specific 2-3 minute window from a .vtt file for anti-typo/context review:
-     python scan_vtt.py --slice-vtt Draft/MyProject/stream.id.vtt --start 01:26:15 --end 01:29:15
+     python scan_vtt.py --slice-vtt projects/<slug>/source/stream.id.vtt --start 01:26:15 --end 01:29:15
 """
 import argparse
 import json
