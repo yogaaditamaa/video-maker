@@ -2,7 +2,6 @@
 .SYNOPSIS
     Sync skills from skills/ (source of truth) to .agents/skills/ (Antigravity).
 .DESCRIPTION
-    Mengikuti pola HKA-web/Remotion:
     - skills/ adalah source of truth yang di-track git.
     - .agents/skills/ adalah salinan lokal untuk Antigravity (git-ignored).
     Jangan edit file di .agents/ langsung karena akan tertimpa saat sync.

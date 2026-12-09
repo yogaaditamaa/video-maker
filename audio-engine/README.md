@@ -1,6 +1,6 @@
 # audio-engine
 
-Shared audio generation code (pola HKA-web/Remotion: `audio-engine/` di root repo).
+Shared audio generation code di root repo.
 
 - `sfx_gen.py` — Generate starter synthesized SFX files ke `Asset/sfx/` (repo-relative,
   jalan dari root repo). Dijalankan sekali saat setup atau saat mau nambah SFX starter:

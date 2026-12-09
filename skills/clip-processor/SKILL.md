@@ -77,7 +77,7 @@ Jalankan 1 perintah batch langsung (atau lewat subagent ringan `Model: "flash"`)
 
 ---
 
-## Zona Kerja (HKA-style)
+## Zona Kerja
 - `projects/<slug>/source/` — Video sumber mentah (git-ignored).
 - `projects/<slug>/working/` — Area kerja: `01_analysis.json`, `02_qa_cutsheet.json`, `brief_production.json`, `03_plan_review.md`, paket inspeksi QA, stills (git-ignored).
 - `outputs/<slug>/` — Hasil akhir siap upload (git-ignored).

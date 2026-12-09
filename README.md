@@ -1,8 +1,7 @@
 # Video Maker (`video-maker`)
 
 Repo studio untuk skill-skill video Tamayo — saat ini baru ada 1 skill: `clip-processor`.
-Strukturnya ngikutin pola [HKA-web/Remotion](https://github.com/HKA-web/Remotion):
-skill jadi unit mandiri di `skills/`, kode bersama di root, folder kerja di-ignore git.
+Struktur repo: skill jadi unit mandiri di `skills/`, kode bersama di root, folder kerja di-ignore git.
 
 > **Render-sekali:** tiap klip di-render HANYA SEKALI (klip finale), setelah rencana teks
 > disetujui Manager. Semua revisi terjadi pada rencana (teks), bukan pada render.
@@ -36,18 +35,18 @@ skills/
 subtitle dinamis `.ass`, audio *loudnorm* `-14.0 LUFS`, SFX tren, dan kepatuhan brief.
 Analyst memberi **skor viral** ke tiap kandidat momen; QA memverifikasi kutipan di
 transkrip dan mengaudit rencana (teks + stills) sebelum render.
-Skill baru nantinya tinggal tambah folder sendiri di `skills/` (mis. `skills/remotion-animator/`).
+Skill baru nantinya tinggal tambah folder sendiri di `skills/` (mis. `skills/nama-skill-baru/`).
 
 ## 3. Struktur Folder Workspace
 
-Workspace dipisahkan jadi 3 zona, kayak Remotion repo di atas — biar core skill tetap
+Workspace dipisahkan jadi 3 zona — biar core skill tetap
 bersih dan hasil video terkumpul di satu tempat:
 
 ```
 video-maker/
 ├── skills/              # Source of truth skill (git-tracked)
 │   └── clip-processor/  #   SKILL.md, agents/, presets/, scripts/
-├── audio-engine/        # Kode audio bersama (sfx_gen.py) — pola HKA audio-engine/
+├── audio-engine/        # Kode audio bersama (sfx_gen.py)
 ├── scripts/             # Helper bersama: sync-skills.ps1, extract_stills.py
 ├── Asset/               # Aset bersama (jangan ikut ke-update pas update skill)
 │   ├── sfx/             #   6 SFX starter (regenerasi: python audio-engine/sfx_gen.py)
@@ -62,18 +61,6 @@ video-maker/
 ├── README.md
 └── CARA_PAKAI_BRIEF.md
 ```
-
-### Pemetaan ke HKA-web/Remotion
-
-| HKA-web/Remotion | video-maker | Catatan |
-| --- | --- | --- |
-| `skills/` | `skills/` | Sama persis |
-| `scripts/` | `scripts/` | Sama persis (shared helpers) |
-| `audio-engine/` | `audio-engine/` | Sama persis (`sfx_gen.py`) |
-| `projects/` + `outputs/` | `projects/` + `outputs/` | Sama persis (zona kerja, git-ignored) |
-| `src/` (Remotion TS engine) | — | Tidak ada padanan Python; engine clip ada di `skills/clip-processor/scripts/` |
-| `package.json` | `requirements.txt` | Padanan Python |
-| `remotion.config.ts`, `SCRIPT.md` | — | Khusus Remotion; panduan pakai ada di `CARA_PAKAI_BRIEF.md` |
 
 **Semua path di repo ini relatif** — tidak ada lagi path absolut ber-drive
 (huruf drive + slash) di kode maupun dokumen skill. Path dihitung dari root repo
