@@ -37,7 +37,7 @@ Skill ini menggerakkan **Tim AI Clipper (4 Role Spesialis)** secara hemat token 
    - Jika sudah ada di `Asset/`, langsung pakai. Jika berupa link Drive baru (`gdrive readonly ls` / `download`), unduh ke `Asset/`.
    - Jika brief melampirkan video panduan penempatan watermark (YT Shorts), unduh & cek frame + transkripnya sekali saja.
 2. Untuk sumber YouTube panjang: unduh **hanya `.info.json` + `.id.vtt`** dulu (`yt-dlp --skip-download --write-info-json --write-auto-subs --sub-langs id`), lalu jalankan:
-   `python .agents/skills/clip-processor/scripts/scan_vtt.py --dir Draft/<Project> --top 10 --window 90`
+   `python skills/clip-processor/scripts/scan_vtt.py --dir Draft/<Project> --top 10 --window 90`
    Setelah kandidat dipilih, unduh hanya segmen 2–3 menit terpilih dengan `yt-dlp --download-sections`.
 
 ### Tahap 1 — Pre-Production (Analyst → QA → Manager Pre-Render Sign-Off)
@@ -49,7 +49,7 @@ Skill ini menggerakkan **Tim AI Clipper (4 Role Spesialis)** secara hemat token 
 
 ### Tahap 2 — Eksekusi Editor (Script-First)
 Jalankan 1 perintah batch langsung (atau lewat subagent ringan `Model: "flash"`):
-`python .agents/skills/clip-processor/scripts/auto_clipper.py --brief Working/<Project>/brief_production.json`
+`python skills/clip-processor/scripts/auto_clipper.py --brief Working/<Project>/brief_production.json`
 *(Secara default sudah memakai `target_lufs: -14.0`, auto-subtitle `.ass`, SFX, watermark/outro brief, thumbnail, caption, dan `inspect_pack.py`.)*
 
 ### Tahap 3 — Audit Single-Pass & Promosi (QA → Manager → `Finish/`)

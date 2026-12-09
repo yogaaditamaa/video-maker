@@ -29,3 +29,5 @@ Asset/models/
 Thumbs.db
 .vscode/
 .idea/
+# Generated Antigravity sync copy (source of truth is skills/)
+.agents/

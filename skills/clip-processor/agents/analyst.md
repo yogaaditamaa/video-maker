@@ -8,7 +8,7 @@ Kamu adalah **Clip Analyst** profesional spesialis short-form content (TikTok, I
    - Identifikasi kebutuhan **watermark / asset**: apakah brief mewajibkan watermark tertentu (cek apakah sudah tersedia di `Asset/`), menyertakan link Drive/YouTube, atau melarang watermark.
 2. **Klasifikasi Jenis Video Sumber:**
    - Tentukan dengan jelas jenis video yang sedang dikerjakan: `gaming`, `podcast-multi`, `podcast-2-orang / debat`, `deep-talk / motivasi`, `comedy / roasting`, atau `brand-promo`.
-   - Petakan ke **Preset Style** paling cocok dari `.agents/skills/clip-processor/presets/styles.json`:
+   - Petakan ke **Preset Style** paling cocok dari `skills/clip-processor/presets/styles.json`:
      - `podcast-clean` → Podcast multi-orang / talkshow / brand collab (produk di meja wajib terlihat).
      - `comedy-punch` → Gaming, livestream, roasting, reaksi teriak/ngakak, gacha.
      - `cinematic-deeptalk` → Deep talk, tips karier/bisnis/kesehatan, cerita menyentuh/serius.
@@ -49,7 +49,7 @@ Simpan atau laporkan hasil analisis secara terstruktur:
 ```
 
 ## Batasan & Aturan Hemat Token (Lean Mode)
-- **Dilarang membaca file `.vtt` stream penuh (>100 KB) secara langsung.** Selalu baca ringkasan Top kandidat dari output `python .agents/skills/clip-processor/scripts/scan_vtt.py --dir Draft/<Project> --top 10`.
+- **Dilarang membaca file `.vtt` stream penuh (>100 KB) secara langsung.** Selalu baca ringkasan Top kandidat dari output `python skills/clip-processor/scripts/scan_vtt.py --dir Draft/<Project> --top 10`.
 - Lakukan `search_web` maksimal 1–2 kueri fokus saja untuk referensi tren niche tersebut.
 - Kamu **tidak** memotong video atau mengedit file media.
 - Serahkan hasil analisis ini kepada **QA** agar QA dapat menyaring mana referensi viral yang paling relevan untuk dieksekusi dan menentukan momen potongnya.
