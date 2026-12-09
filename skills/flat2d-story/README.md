@@ -46,8 +46,9 @@ bash skills/flat2d-story/scripts/new-video.sh <nama-film>
 - Caption kata-per-kata dari Whisper + naskah (difflib) — JANGAN transkrip
   Whisper mentah.
 - QA stills dulu, render final sekali, kirim ke chat sebelum posting.
-- Thumbnail: satu still 1080x1920 per video (judul hook + angka terbesar
-  + foto BUKTI; tanpa watermark, tanpa label bagian, tanpa progress bar);
+- Thumbnail: satu still 1080x1920 per video, gaya referensi Tamayo
+  (kuas biru + kuas putih, kata kunci merah, poin ceklis hijau, badge
+  kuning); tanpa watermark, tanpa label bagian, tanpa progress bar;
   QA keterbacaan di 270x480.
 - Caption posting: tiap video keluar dengan caption.txt (judul posting +
   hashtag spesifik + CTA opsional); judul posting = judul video yang

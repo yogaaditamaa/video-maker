@@ -4,36 +4,60 @@ import {H} from './hamdadi';
 import thumb from './thumbnail.json';
 
 // Thumbnail still 1080x1920 (BUKAN video) — cover TikTok / Shorts.
-// Data dari src/thumbnail.json (judul hook + angka terbesar + foto BUKTI).
+// Gaya: referensi thumbnail Tamayo 9 Des 2026 (contoh "RESTful API") —
+// judul di kuas biru, pertanyaan di kuas putih (kata kunci MERAH),
+// kartu foto "BUKTI", poin ceklis hijau, badge kuning, gelombang biru.
+// Data dari src/thumbnail.json:
+//   bigNumber + bigNumberLabel = angka hook raksasa (kuas biru)
+//   title (maks 2 baris) = pertanyaan/judul hook (kuas putih)
+//   highlight (opsional) = kata di title yang diwarnai merah
+//   photo + photoCaption = kartu foto BUKTI (kosongkan photo kalau tidak ada)
+//   points (opsional, maks 3) = poin ceklis hijau
+//   badge (opsional) = teks badge kuning, mis. "Mudah Dipahami!"
 // Render: npx remotion still src/index.ts Thumbnail output/thumbnail.jpg
 // atau: bash <skill>/scripts/thumbnail.sh <project-dir> output/thumbnail.jpg
-// Aturan (9 Des 2026): tanpa watermark, tanpa label bagian (HOOK dsb.),
-// tanpa progress bar. Judul maks 2 baris, kata kunci kuning, harus kebaca
-// di 270x480 (cek output/thumbnail-small.jpg).
+// Aturan: tanpa watermark, tanpa label bagian (HOOK dsb.), tanpa
+// progress bar. Judul + angka harus kebaca di 270x480
+// (cek output/thumbnail-small.jpg).
 // Semua elemen STATIS (tanpa spring) — still di-render di frame 0, jadi
 // komponen animasi (Pop, Counter, PhotoCardDark) TIDAK dipakai di sini.
+const BLUE = '#1E7BFF';
+const NAVY_TOP = '#050D1F';
+const NAVY_BOTTOM = '#0A1E42';
+const RED = '#E11D2E';
+const GREEN = '#22C55E';
+
+const renderLine = (line: string, highlight: string) => {
+  if (!highlight || !line.includes(highlight)) {
+    return <span>{line}</span>;
+  }
+  const parts = line.split(highlight);
+  return (
+    <span>
+      {parts.map((part, i) => (
+        <span key={i}>
+          {part}
+          {i < parts.length - 1 && <span style={{color: RED}}>{highlight}</span>}
+        </span>
+      ))}
+    </span>
+  );
+};
+
 export const Thumbnail: React.FC = () => {
   const photo = (thumb.photo || '').trim();
+  const highlight = (thumb as {highlight?: string}).highlight || '';
+  const points = ((thumb as {points?: string[]}).points || []).slice(0, 3);
+  const badge = ((thumb as {badge?: string}).badge || '').trim();
   return (
     <AbsoluteFill
       style={{
-        background: `linear-gradient(180deg, ${H.bg} 0%, ${H.bg2} 100%)`,
+        background: `linear-gradient(180deg, ${NAVY_TOP} 0%, ${NAVY_BOTTOM} 100%)`,
         fontFamily: 'sans-serif',
+        overflow: 'hidden',
       }}
     >
-      {/* glow ambient statis */}
-      <div
-        style={{
-          position: 'absolute',
-          width: 800,
-          height: 800,
-          borderRadius: '50%',
-          background:
-            'radial-gradient(circle, rgba(255,212,0,0.07) 0%, rgba(255,212,0,0) 70%)',
-          left: -200,
-          top: -150,
-        }}
-      />
+      {/* glow biru + garis diagonal */}
       <div
         style={{
           position: 'absolute',
@@ -41,49 +65,120 @@ export const Thumbnail: React.FC = () => {
           height: 900,
           borderRadius: '50%',
           background:
-            'radial-gradient(circle, rgba(139,26,26,0.08) 0%, rgba(139,26,26,0) 70%)',
+            'radial-gradient(circle, rgba(30,123,255,0.22) 0%, rgba(30,123,255,0) 70%)',
           right: -250,
-          bottom: -200,
+          top: -150,
         }}
       />
-      {/* angka hook raksasa */}
-      <div style={{position: 'absolute', top: 190, left: 60, right: 60, textAlign: 'center'}}>
-        <div style={{color: H.yellow, fontSize: 300, fontWeight: 900, lineHeight: 1}}>
+      <div
+        style={{
+          position: 'absolute',
+          width: 700,
+          height: 700,
+          borderRadius: '50%',
+          background:
+            'radial-gradient(circle, rgba(30,123,255,0.14) 0%, rgba(30,123,255,0) 70%)',
+          left: -200,
+          bottom: 100,
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          width: 1400,
+          height: 26,
+          background: 'rgba(255,255,255,0.04)',
+          transform: 'rotate(-18deg)',
+          left: -200,
+          top: 420,
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          width: 1400,
+          height: 14,
+          background: 'rgba(255,255,255,0.03)',
+          transform: 'rotate(-18deg)',
+          left: -200,
+          top: 470,
+        }}
+      />
+      {/* kuas biru: angka hook raksasa */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 170,
+          left: 55,
+          right: 55,
+          background: BLUE,
+          borderRadius: '255px 18px 225px 18px / 18px 225px 18px 255px',
+          transform: 'rotate(-1.2deg)',
+          textAlign: 'center',
+          padding: '36px 20px 30px',
+        }}
+      >
+        <div style={{color: '#FFFFFF', fontSize: 280, fontWeight: 900, lineHeight: 1}}>
           {thumb.bigNumber}
         </div>
         <div
           style={{
-            color: H.muted,
-            fontSize: 40,
+            color: 'rgba(255,255,255,0.9)',
+            fontSize: 38,
             fontWeight: 800,
             letterSpacing: 3,
-            marginTop: 16,
+            marginTop: 14,
           }}
         >
           {thumb.bigNumberLabel}
         </div>
       </div>
-      {/* judul hook, maks 2 baris */}
-      <div style={{position: 'absolute', top: 760, left: 60, right: 60, textAlign: 'center'}}>
+      {/* garis kuas kuning di bawah kuas biru */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 600,
+          left: 120,
+          right: 120,
+          height: 18,
+          background: H.yellow,
+          borderRadius: '255px 15px 225px 15px / 15px 225px 15px 255px',
+          transform: 'rotate(-1deg)',
+        }}
+      />
+      {/* kuas putih: judul hook (kata highlight merah) */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 660,
+          left: 55,
+          right: 55,
+          background: '#FFFFFF',
+          borderRadius: '18px 225px 18px 255px / 255px 18px 225px 18px',
+          transform: 'rotate(0.8deg)',
+          textAlign: 'center',
+          padding: '30px 24px',
+        }}
+      >
         {thumb.title.map((line, i) => (
           <div
             key={i}
-            style={{color: H.white, fontSize: 76, fontWeight: 900, lineHeight: 1.15}}
+            style={{color: '#111111', fontSize: 68, fontWeight: 900, lineHeight: 1.2}}
           >
-            {line}
+            {renderLine(line, highlight)}
           </div>
         ))}
       </div>
-      {/* foto BUKTI (opsional — kosongkan photo di thumbnail.json kalau tidak ada) */}
+      {/* kartu foto BUKTI (opsional) */}
       {photo ? (
         <div
           style={{
             position: 'absolute',
-            top: 1100,
+            top: 1000,
             left: '50%',
             width: 700,
             transform: 'translateX(-50%)',
-            background: H.panel,
+            background: '#131A2A',
             border: `2px solid ${H.border}`,
             borderRadius: 20,
             padding: 12,
@@ -127,18 +222,60 @@ export const Thumbnail: React.FC = () => {
           ) : null}
         </div>
       ) : null}
-      {/* garis emas bawah */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 60,
-          right: 60,
-          bottom: 72,
-          height: 8,
-          borderRadius: 4,
-          background: H.gold,
-        }}
-      />
+      {/* poin ceklis hijau */}
+      <div style={{position: 'absolute', top: 1580, left: 60}}>
+        {points.map((point, i) => (
+          <div key={i} style={{display: 'flex', alignItems: 'center', marginBottom: 18}}>
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: '50%',
+                background: GREEN,
+                color: '#FFFFFF',
+                fontSize: 30,
+                fontWeight: 900,
+                textAlign: 'center',
+                lineHeight: '44px',
+                marginRight: 16,
+                flexShrink: 0,
+              }}
+            >
+              ✓
+            </div>
+            <div style={{color: H.white, fontSize: 34, fontWeight: 800}}>{point}</div>
+          </div>
+        ))}
+      </div>
+      {/* badge kuning (opsional) */}
+      {badge ? (
+        <div
+          style={{
+            position: 'absolute',
+            top: 1600,
+            right: 55,
+            background: H.yellow,
+            borderRadius: '50%',
+            transform: 'rotate(-4deg)',
+            textAlign: 'center',
+            padding: '26px 34px',
+            maxWidth: 360,
+            boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+          }}
+        >
+          <div style={{color: '#111111', fontSize: 34, fontWeight: 900, lineHeight: 1.15}}>
+            {badge}
+          </div>
+        </div>
+      ) : null}
+      {/* gelombang biru bawah */}
+      <svg
+        style={{position: 'absolute', left: 0, right: 0, bottom: 0, width: '100%', height: 110}}
+        viewBox="0 0 1080 110"
+        preserveAspectRatio="none"
+      >
+        <path d="M0,60 Q270,0 540,50 T1080,40 V110 H0 Z" fill="#1D4ED8" opacity={0.9} />
+      </svg>
     </AbsoluteFill>
   );
 };

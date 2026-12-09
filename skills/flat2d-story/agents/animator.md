@@ -79,9 +79,14 @@ komposisi MU untuk topik baru (yang diganti: `scenes.tsx`,
   didaftarkan di `Root.tsx`. Semua elemen STATIS (tanpa spring) — still
   di-render di frame 0, jadi komponen animasi (`Pop`, `Counter`,
   `PhotoCardDark`) TIDAK dipakai di sini.
-- Data dari `src/thumbnail.json`: `title` (maks 2 baris), `bigNumber`,
-  `bigNumberLabel`, `photo` (path di `public/photos/`), `photoCaption`.
-  Foto boleh kosong (`""`) — kartu foto tidak di-render.
+- Data dari `src/thumbnail.json`: `title` (maks 2 baris), `highlight`
+  (opsional — kata di judul yang diwarnai merah), `bigNumber`,
+  `bigNumberLabel`, `photo` (path di `public/photos/`), `photoCaption`,
+  `points` (opsional, maks 3), `badge` (opsional). Foto/points/badge
+  boleh kosong — elemennya tidak di-render.
+- Gaya: kuas biru + kuas putih (referensi Tamayo 9 Des 2026) — lihat
+  `references/hamdadi-dark-motion.md` bagian "Thumbnail". Jangan ubah
+  gaya ini tanpa ACC Tamayo.
 - Render setelah MP4 final jadi:
   `bash scripts/thumbnail.sh <project-dir> output/thumbnail.jpg`
   (atau `npx remotion still src/index.ts Thumbnail output/thumbnail.jpg`

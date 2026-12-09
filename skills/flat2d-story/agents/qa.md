@@ -53,7 +53,9 @@ Cek:
    tercepat" — gerakan kamera BUKAN transisi. Whoosh dihapus, mix di-rebuild
    dari stems + remux (tanpa render ulang video).
 5. **Thumbnail:** buka `output/thumbnail-small.jpg` (270x480) — judul +
-   angka masih kebaca? foto BUKTI tajam dan tidak ketutup? tidak ada
+   angka masih kebaca? foto BUKTI tajam dan tidak ketutup? poin ceklis
+   (maks 3, jujur dari naskah) + badge kuning tidak bertumpuk atau
+   ketutup foto? kata highlight di kuas putih memang merah? tidak ada
    watermark, label bagian (HOOK, PENUTUP, dst.), atau progress bar?
    Angka di thumbnail = angka yang diucapkan di narasi? Kalau tidak
    lolos, perbaiki `thumbnail.json` (pendekkan judul / ganti foto) lalu

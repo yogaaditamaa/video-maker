@@ -147,24 +147,38 @@ berjalan sejauh mana — seperti loading proses dari detik 0 sampai habis.
   HARUS beda. Kalau bar tidak bergerak, ada yang salah dengan
   `totalFrames` / timing.json.
 
-## Thumbnail (9 Des 2026)
+## Thumbnail (9 Des 2026 — restyle ke referensi Tamayo)
 
 Satu still 1080x1920 per video, cover TikTok / Shorts — BUKAN potongan
 frame video, melainkan komposisi yang didesain khusus (video MU tidak
 punya thumbnail custom; ini ditambahkan setelahnya atas permintaan Tamayo).
 
-- **Layout:** angka hook raksasa kuning di atas (font 300, warna
-  `#FFD400`) + labelnya di bawah (abu 40px) → judul hook maks 2 baris,
-  putih tebal 76px, tengah → kartu foto "BUKTI" (lebar 700, tag kuning)
-  → garis emas di bawah. Latar gelap + glow ambient statis.
-- **Isi:** angka terbesar dari hook (yang diucapkan narasi) + judul hook
-  yang memancing tapi jujur + satu foto bukti paling kuat. Foto kosong
-  (`photo: ""` di thumbnail.json) = thumbnail tanpa kartu foto.
+**Gaya (referensi thumbnail yang dikirim Tamayo, contoh "RESTful API"):**
+latar navy gelap + glow biru, judul di kuas biru, pertanyaan di kuas
+putih (kata kunci MERAH), kartu foto "BUKTI", poin ceklis hijau, badge
+kuning, gelombang biru di bawah.
+
+- **Latar:** gradient navy `#050D1F → #0A1E42` + glow biru radial +
+  garis diagonal tipis (putih 3-4%).
+- **Kuas biru:** angka hook raksasa PUTIH (font 280) + labelnya di bawah
+  (putih 38px) — di atas sapuan kuas biru `#1E7BFF` (border-radius
+  blob, miring -1,2°). Garis kuas kuning `#FFD400` di bawahnya.
+- **Kuas putih:** judul hook maks 2 baris, hitam tebal 68px, tengah —
+  kata kunci (`highlight` di thumbnail.json) diwarnai MERAH `#E11D2E`.
+- **Kartu foto "BUKTI":** lebar 700, tag kuning, caption di bawah foto.
+  Foto kosong (`photo: ""`) = thumbnail tanpa kartu foto.
+- **Poin ceklis:** maks 3 baris, lingkaran hijau `#22C55E` + teks putih
+  34px — isi 3 hal yang dibahas video (JUJUR, dari naskah).
+- **Badge kuning:** teks pendek (mis. "Fakta Mengejutkan!"), miring -4°,
+  kanan bawah. Opsional — kosongkan kalau tidak ada yang pas.
+- **Gelombang biru:** kurva `#1D4ED8` di bawah.
 - **Yang TIDAK ada:** watermark, label bagian (HOOK, PENUTUP, dst.),
   progress bar, caption. Thumbnail bukan frame video — jangan tempel
   elemen video ke sini.
-- **Data:** `src/thumbnail.json` — `title` (maks 2 baris), `bigNumber`,
-  `bigNumberLabel`, `photo` (path di `public/photos/`), `photoCaption`.
+- **Data:** `src/thumbnail.json` — `title` (maks 2 baris), `highlight`
+  (opsional), `bigNumber`, `bigNumberLabel`, `photo` (path di
+  `public/photos/`), `photoCaption`, `points` (opsional, maks 3),
+  `badge` (opsional).
 - **Implementasi:** komposisi `Thumbnail` di `src/Thumbnail.tsx`
   (SEMUA elemen statis — tanpa spring, karena still di-render di frame 0;
   komponen animasi TIDAK dipakai di sini), didaftarkan di `Root.tsx`
@@ -174,7 +188,8 @@ punya thumbnail custom; ini ditambahkan setelahnya atas permintaan Tamayo).
 - **QA:** buka `thumbnail-small.jpg` — judul + angka HARUS kebaca di
   ukuran itu. Kalau tidak, pendekkan judul / perbesar angka, jangan
   kecilkan font sampai tidak kebaca. Angka di thumbnail = angka yang
-  diucapkan di narasi (aturan angka layar berlaku di sini juga).
+  diucapkan di narasi (aturan angka layar berlaku di sini juga). Poin
+  ceklis + badge tidak boleh bertumpuk atau ketutup foto.
 
 ## Caption posting (9 Des 2026)
 

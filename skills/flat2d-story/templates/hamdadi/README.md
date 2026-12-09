@@ -31,11 +31,12 @@ Salinan struktur `src/` proyek MU Glazer ("Glazer Bikin MU Puasa Gelar
   (tanpa caption bakar), `TemplateFilmFinal` (v3), `TemplateFilmFinalV2`
   (default posting — wipe, VO-first), `Thumbnail` (still 1080x1920,
   1 frame — data dari `thumbnail.json`).
-- `Thumbnail.tsx` + `thumbnail.json` — komposisi still thumbnail: angka
-  hook raksasa kuning + judul hook (maks 2 baris) + kartu foto "BUKTI"
-  + garis emas. Semua elemen statis (tanpa spring — still di-render di
-  frame 0). Render: `bash <skill>/scripts/thumbnail.sh <project-dir>
-  output/thumbnail.jpg`.
+- `Thumbnail.tsx` + `thumbnail.json` — komposisi still thumbnail gaya
+  referensi Tamayo (kuas biru + kuas putih, kata kunci merah, poin
+  ceklis hijau, badge kuning, gelombang biru): angka hook raksasa putih
+  + judul hook (maks 2 baris) + kartu foto "BUKTI". Semua elemen statis
+  (tanpa spring — still di-render di frame 0). Render: `bash
+  <skill>/scripts/thumbnail.sh <project-dir> output/thumbnail.jpg`.
 - `scenes.tsx` — **CONTOH 8 scene MU — GANTI dengan scene topik baru.**
   Ini contoh cara memakai komponen `hamdadi.tsx` per scene (3-6 visual
   beat per scene, pop-in berurutan mengikuti narasi). Jangan pakai isinya

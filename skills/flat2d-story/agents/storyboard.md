@@ -59,15 +59,23 @@ Angka di layar | Foto asli) sebelum Animator membangun scene.
 - Stempel jangan menutupi tombol; chip melayang jangan menutupi GoldBox.
   Cek di stills sebelum render final.
 
-## Thumbnail (9 Des 2026)
+## Thumbnail (9 Des 2026 — restyle ke referensi Tamayo)
 
 Storyboard juga menentukan isi thumbnail — kerjakan bareng Tahap 4
-(setelah scene lock, sebelum render final):
+(setelah scene lock, sebelum render final). Gaya: kuas biru + kuas putih
+(contoh referensi "RESTful API" — lihat `references/hamdadi-dark-motion.md`
+bagian "Thumbnail").
 
 - **Pilih dari hook:** angka terbesar yang diucapkan di hook + judul hook
-  (maks 2 baris, memancing tapi jujur) + satu foto bukti paling kuat.
-  Tiga elemen ini diisi ke `src/thumbnail.json` (`title`, `bigNumber`,
+  (maks 2 baris, memancing tapi jujur) + satu kata kunci di judul yang
+  diwarnai merah (`highlight`) + satu foto bukti paling kuat. Diisi ke
+  `src/thumbnail.json` (`title`, `highlight`, `bigNumber`,
   `bigNumberLabel`, `photo`, `photoCaption`).
+- **Poin ceklis (maks 3):** 3 hal yang dibahas video, JUJUR dari naskah
+  (contoh MU: "Dibeli Pakai Utang", "Bunga > £1 Miliar", "8 Manajer
+  Berganti"). Jangan tulis poin yang tidak ada di video.
+- **Badge kuning (opsional):** satu frasa pendek (mis. "Fakta
+  Mengejutkan!"). Kosongkan kalau tidak ada yang pas — jangan dipaksa.
 - **Foto:** satu kartu "BUKTI" (lebar 700 di thumbnail) — pilih foto yang
   langsung menjelaskan topik (mis. stadion dari udara untuk video MU).
   Kalau tidak ada foto yang kuat, kosongkan `photo` (thumbnail tanpa

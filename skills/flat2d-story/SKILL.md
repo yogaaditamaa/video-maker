@@ -106,9 +106,11 @@ revisi per tahap.
     untuk penonton. SceneHeader hanya menampilkan judul adegan.
 12. Progress bar + waktu SELALU tampil di atas: bar tipis kuning + teks
     "M:SS / M:SS" (jalan / total), loading dari detik 0 sampai habis.
-13. Thumbnail: satu still 1080x1920 per video (judul hook + angka
-    terbesar + foto BUKTI, tanpa watermark, tanpa label bagian, tanpa
-    progress bar). QA keterbacaan di 270x480 sebelum kirim.
+13. Thumbnail: satu still 1080x1920 per video, gaya referensi Tamayo
+    (kuas biru + kuas putih, lihat `references/hamdadi-dark-motion.md`
+    bagian "Thumbnail") — angka hook + judul hook + foto BUKTI + poin
+    ceklis + badge kuning; tanpa watermark, tanpa label bagian, tanpa
+    progress bar. QA keterbacaan di 270x480 sebelum kirim.
 14. Caption posting: tiap video keluar dengan `caption.txt` (judul posting
     + hashtag + CTA opsional) — BUKAN caption bakar subtitle. Judul posting
     = judul video yang sudah ACC (maks 100 karakter), hashtag 5-8 yang

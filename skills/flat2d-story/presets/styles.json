@@ -63,40 +63,75 @@
       "width": 1080,
       "height": 1920
     },
+    "style": "Referensi thumbnail Tamayo 9 Des 2026 (contoh 'RESTful API'): kuas biru + kuas putih, kata kunci merah, poin ceklis hijau, badge kuning, gelombang biru.",
+    "background": {
+      "gradient": [
+        "#050D1F",
+        "#0A1E42"
+      ],
+      "glow": "radial biru rgba(30,123,255,0.22)",
+      "streaks": "diagonal putih 3-4%"
+    },
     "layout": {
-      "big_number": {
-        "font_size": 300,
-        "weight": 900,
+      "blue_brush": {
+        "color": "#1E7BFF",
+        "tilt_deg": -1.2,
+        "big_number": {
+          "font_size": 280,
+          "weight": 900,
+          "color": "#FFFFFF"
+        },
+        "big_number_label": {
+          "font_size": 38,
+          "weight": 800,
+          "color": "rgba(255,255,255,0.9)"
+        },
+        "top": 170
+      },
+      "yellow_brush_line": {
         "color": "#FFD400",
-        "top": 190
+        "height": 18,
+        "top": 600
       },
-      "big_number_label": {
-        "font_size": 40,
-        "weight": 800,
-        "color": "#A0A0B0",
-        "letter_spacing": 3
-      },
-      "title": {
-        "font_size": 76,
-        "weight": 900,
+      "white_brush": {
         "color": "#FFFFFF",
-        "max_lines": 2,
-        "top": 760
+        "tilt_deg": 0.8,
+        "title": {
+          "font_size": 68,
+          "weight": 900,
+          "color": "#111111",
+          "max_lines": 2,
+          "highlight_color": "#E11D2E"
+        },
+        "top": 660
       },
       "photo_card": {
         "width": 700,
-        "top": 1100,
+        "top": 1000,
         "label": "BUKTI"
       },
-      "gold_bar": {
-        "bottom": 72,
-        "height": 8
+      "points": {
+        "max": 3,
+        "check_color": "#22C55E",
+        "font_size": 34,
+        "top": 1580
+      },
+      "badge": {
+        "color": "#FFD400",
+        "tilt_deg": -4,
+        "font_size": 34,
+        "optional": true
+      },
+      "wave": {
+        "color": "#1D4ED8",
+        "height": 110
       }
     },
     "rules": [
-      "Satu still 1080x1920 per video — judul hook + angka terbesar + foto BUKTI.",
+      "Satu still 1080x1920 per video — angka hook + judul hook + foto BUKTI + poin ceklis + badge.",
       "Tanpa watermark, tanpa label bagian (HOOK, PENUTUP, dst.), tanpa progress bar.",
       "Angka di thumbnail = angka yang diucapkan di narasi.",
+      "Poin ceklis jujur dari naskah, maks 3.",
       "QA keterbacaan di 270x480 sebelum kirim."
     ]
   },

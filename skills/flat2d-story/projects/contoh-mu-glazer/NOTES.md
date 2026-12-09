@@ -14,6 +14,11 @@
 >    (judul posting + hashtag + CTA opsional, ditulis +
 >    divalidasi `scripts/make-caption.py`). Contoh caption MU ada di
 >    `projects/contoh-mu-glazer/caption.txt`.
+> 5. Thumbnail DI-RESTYLE (9 Des 2026, referensi Tamayo): dari layout
+>    gelap-abu (angka kuning + garis emas) ke gaya kuas biru + kuas putih
+>    — angka putih di kuas biru, judul di kuas putih (kata kunci merah),
+>    + poin ceklis hijau + badge kuning + gelombang biru. Data baru di
+>    thumbnail.json: `highlight`, `points`, `badge`.
 > Aturan barunya ada di `skills/flat2d-story/SKILL.md` +
 > `references/hamdadi-dark-motion.md` (bagian "Progress bar + waktu di atas").
 
