@@ -44,3 +44,13 @@ Thumbs.db
 !skills/flat2d-story/projects/
 !skills/flat2d-story/projects/contoh-mu-glazer/
 !skills/flat2d-story/projects/contoh-mu-glazer/*
+
+# Personal GTA 6 Clipper setup (local only)
+.venv/
+assets/
+outputs/
+ARCHITECTURE.md
+profile.json
+RULES.md
+*.tmp.mp4
+tmp/
