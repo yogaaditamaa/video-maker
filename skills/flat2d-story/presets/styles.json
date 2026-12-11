@@ -12,7 +12,7 @@
   "presets": {
     "hamdadi-dark-motion": {
       "label": "Dark Motion Graphics ala @hamdadi.ngoprek",
-      "example": "@hamdadi.ngoprek — 'Bikin motion graphic tanpa aplikasi edit, cukup chat ke Claude' (1:02, 9:16): latar gelap, pil kuning STEP, caption kata-per-kata highlight merah-marun, mockup UI digambar, kursor klik",
+      "example": "@hamdadi.ngoprek — 'Bikin motion graphic tanpa aplikasi edit, cukup chat ke Claude' (1:02, 9:16): latar gelap, pil kuning STEP, caption karaoke potongan pendek highlight kuning, mockup UI digambar, kursor klik",
       "best_for": [
         "topik berat / serius (bisnis, sejarah klub, skandal)",
         "penjelasan angka besar yang harus nempel",
@@ -22,17 +22,17 @@
       "colors": {
         "background": "Hitam pekat #0A0A0C, gradasi ke charcoal #141417",
         "panel": "Kartu gelap #1B1B1F, border #2E2E36",
-        "yellow": "Kuning cerah #FFD400 untuk pil STEP, label, dan angka kunci",
-        "maroon": "Merah-marun #8B1A1A untuk highlight kata di caption",
+        "yellow": "Kuning cerah #FFD400 untuk pil STEP, label, angka kunci, dan highlight kata aktif caption karaoke",
+        "maroon": "Merah-marun #8B1A1A untuk sapuan cahaya background / aksen (BUKAN highlight caption lagi — caption karaoke highlight kuning #FFD400 sejak Nokia 10 Des 2026)",
         "red": "Merah #EF4444 untuk uang keluar / hal negatif",
         "green": "Hijau #22C55E untuk toggle ON / stempel LUNAS",
         "gold": "Emas #C9A227 untuk kotak instruksi",
         "text": "Putih tebal, huruf kapital untuk judul dan caption"
       },
       "components": [
-        "StepPill — pil kuning 'STEP n' + counter 'n/8' + tag adegan",
+        "StepPill — pil kuning 'STEP n' + counter 'n/8' + tag adegan (HANYA video tutorial, bukan pembahasan/cerita)",
         "SceneTitle — judul adegan besar putih ALL CAPS 1-2 baris",
-        "Caption — caption kata-per-kata di bawah (kata terbaru highlight blok merah-marun), timestamp dari Whisper + teks naskah",
+        "Caption — caption karaoke potongan pendek di bawah (seluruh potongan tampil maks 2 baris, kata aktif highlight kuning #FFD400 bergerak mengikuti ucapan), timestamp Whisper + teks naskah",
         "GoldBox — kotak instruksi berbingkai emas",
         "PhotoCardDark — kartu foto asli berbingkai gelap + tag 'BUKTI' kuning",
         "Cursor — kursor panah putih yang bergerak dan klik tombol/toggle",
@@ -40,22 +40,82 @@
         "Counter — angka menghitung naik mengikuti narasi",
         "BarRow — grafik batang horizontal animasi",
         "ManagerSlot / TrophyRow / Stamp / Toggle / FlowDiagram / StadiumCutaway — komponen visual per topik",
-        "ProgressBar — bar tipis kuning + teks waktu \"M:SS / M:SS\" di atas, loading 0 → habis (frame-driven, selalu tampil di semua komposisi)"
+        "ProgressBar — bar tipis kuning + teks waktu \"M:SS / M:SS\" di atas, loading 0 → habis (frame-driven, selalu tampil di gaya ini; gaya lunareaii TANPA progress bar)"
       ],
-      "on_screen_text": "SANGAT DOMINAN — judul adegan besar + caption kata-per-kata mengikuti narasi (ALL CAPS, kata kunci highlight marun). Angka besar di layar harus sama dengan yang diucapkan.",
+      "on_screen_text": "SANGAT DOMINAN — judul adegan besar + caption karaoke potongan pendek mengikuti narasi (ALL CAPS, kata aktif highlight kuning). Angka besar di layar harus sama dengan yang diucapkan.",
       "pacing": "Satu langkah = satu scene. Tiap scene punya 3-6 visual beat (counter, kartu, grafik, foto, stempel) yang muncul berurutan mengikuti narasi. Kamera statis, hard cut antar scene.",
       "rules": [
         "Latar selalu gelap — jangan pakai latar terang/krem di preset ini",
-        "Satu narator saja, bahasa Indonesia santai",
+        "Satu narator saja, bahasa Indonesia santai; prefer suara perempuan (default Serena, Saos Cocol alternatif)",
         "Mockup UI digambar ulang sebagai komponen — bukan screenshot",
         "Jangan pakai logo/crest resmi atau wajah asli yang digambar persis — figur generik + foto asli sebagai kartu 'BUKTI'",
-        "Caption kata-per-kata WAJIB pakai timestamp kata asli (Whisper) + teks naskah yang benar — jangan pakai transkrip Whisper mentah (banyak salah dengar)",
+        "Caption karaoke potongan pendek (maks ~73 karakter, maks 2 baris, kata aktif highlight kuning) WAJIB pakai timestamp kata asli (Whisper) + teks naskah yang benar — jangan pakai transkrip Whisper mentah, jangan rolling-window",
         "Angka di layar harus sama dengan yang diucapkan narasi",
         "Cek judul terpanjang di still full-res sebelum delivery — font full-res lebih lebar dari preview 0,5x",
-        "Jangan tampilkan label bagian (HOOK, PENUTUP, dst.) di layar — penanda internal produksi saja",
-        "Progress bar + waktu di atas SELALU tampil (bar kuning + \"M:SS / M:SS\", 0 → habis)"
+        "Jangan tampilkan label produksi (HOOK, PENUTUP, dst.) di layar — penanda internal produksi saja",
+        "Progress bar + waktu di atas SELALU tampil di gaya ini (bar kuning + \"M:SS / M:SS\", 0 → habis)",
+        "Backsound sesuai tema, volume STATIS kecil dari awal sampai akhir (tanpa ducking naik-turun), musik ±15-17 dB di bawah VO; VO tidak pernah di-duck",
+        "SFX disamakan karakter referensi gaya; tiap SFX wajib sebab visual di frame itu",
+        "Loudness final ≈ -16 LUFS, true peak ≈ -1,5 dBFS"
       ],
-      "audio": "Satu voiceover Indonesia saja (narasi). Tanpa lagu berlisensi; SFX klik/pop halus opsional."
+      "audio": "Satu voiceover Indonesia (prefer perempuan, default Serena). Backsound royalty-free sesuai tema, volume statis kecil tanpa ducking. SFX karakter referensi gaya, tiap SFX sebab visual. Loudness ≈ -16 LUFS."
+    },
+    "lunareaii": {
+      "label": "Terang Premium-Clean ala @lunareaii",
+      "example": "@lunareaii (lunarestudio) — video SKILL.md motion graphic (1:15, 9:16): latar gradien biru muda sangat pucat + watermark teks samar, kartu putih rounded mockup macOS, judul extra-bold kata italic di pil biru/teal, caption karaoke highlight pil biru muda, SFX pop/ding UI lembut. Contoh jadi: Disney Hampir Bunuh Pixar (11 Des 2026)",
+      "best_for": [
+        "cerita/bisnis yang mau terasa ceria, ringan, modern, premium-clean",
+        "topik rivalitas/akuisisi dengan banyak angka dan kartu perbandingan",
+        "video dengan beat visual rapat (5-8 detik per beat)"
+      ],
+      "visual": "Motion graphics 2D flat terang. Latar gradien biru muda sangat pucat ke putih + watermark teks raksasa sangat samar berganti tiap scene, latar statis. Kartu putih rounded besar bayangan lembut (mockup jendela macOS), kartu gelap navy untuk memo/kode. Tanpa karakter manusia/3D; mockup UI 2D flat + ikon kecil. Elemen pop/spring + slide naik stagger; transisi crossfade+slide 10 frame snappy, tanpa wipe/flash.",
+      "colors": {
+        "background": "Gradien #E9F1FE → #F7FAFF → #E2EDFB (biru sangat pucat ke putih)",
+        "ink": "Hitam pekat/navy gelap #0B1526, navy #12233F",
+        "muted": "Abu-biru #5B6B84 / #8A99B2 (eyebrow, label)",
+        "blue": "Biru royal #2563EB / deep #1D4ED8 (pil kata kunci, angka, aksen)",
+        "blue_soft": "Biru muda #DBEAFE; pil highlight caption #C7E0FF teks biru tua",
+        "teal": "Teal #0D9488, soft #CCFBF1 (pil kata kunci alternatif)",
+        "card": "Kartu putih #FFFFFF, border #E1E9F4, bayangan lembut",
+        "dark_card": "Kartu gelap navy #0B1226 / #131E3A (memo/kode, pil caption)",
+        "green": "Hijau #16A34A centang",
+        "red": "Merah #DC2626 silang/stempel/negatif",
+        "amber": "Amber #F59E0B aksen kecil"
+      },
+      "components": [
+        "Background — gradien biru pucat + watermark teks raksasa samar per scene + watermark script kanan-bawah",
+        "TopPill — pil putih kecil di atas ('BAB 01 • TOPIK')",
+        "Eyebrow — kapital kecil tracking lebar abu-biru",
+        "Headline — judul sans extra-bold hitam/navy + 1-2 kata italic serif putih di pil biru/teal (segmen script)",
+        "Card / MacWindow — kartu putih rounded besar; mockup jendela macOS (dot merah-kuning-hijau + nama file mono)",
+        "CheckRow — baris centang hijau / silang merah muncul berurutan",
+        "BigNum / Counter — angka besar biru/teal, counter menghitung naik mengikuti narasi",
+        "CardProgress — progress bar di dalam kartu",
+        "Chip / StampL / CursorL — chip label, stempel miring, kursor klik",
+        "CaptionL — caption karaoke potongan pendek di pil navy gelap bawah, kata aktif pil biru muda teks biru"
+      ],
+      "on_screen_text": "Judul extra-bold + kata italic di pil biru/teal, label bab/eyebrow kecil, isi kartu (centang, angka besar), caption karaoke potongan pendek. Angka di layar harus sama dengan yang diucapkan.",
+      "pacing": "Beat 5-8 detik mengikuti narasi. Elemen stagger: pil → eyebrow → judul → kartu → detail. Transisi scene crossfade+slide 10 frame snappy, tanpa wipe/flash. Background statis, elemen yang bergerak.",
+      "rules": [
+        "Latar selalu terang biru pucat — jangan bawa latar gelap/kuning hamdadi ke preset ini",
+        "TANPA progress bar + M:SS (referensi tidak punya)",
+        "Tanpa wipe, tanpa flash; transisi crossfade+slide 10 frame",
+        "Label produksi (HOOK, PENUTUP, dst.) tidak tampil; label kecil 'BAB 0X • TOPIK' boleh (bagian gaya)",
+        "Satu narator, bahasa Indonesia santai; prefer suara perempuan (default Serena)",
+        "Caption karaoke potongan pendek (maks ~73 karakter, maks 2 baris, kata aktif pil biru muda) dari timestamp Whisper + teks naskah",
+        "Angka di layar harus sama dengan yang diucapkan narasi; cek judul terpanjang di still full-res",
+        "Jangan pakai logo/crest resmi atau wajah/karakter persis — visual generik/original; klip inset hanya lisensi jelas (domain publik/Pexels/CC), muted",
+        "SFX pop/ding UI lembut diskret sesuai karakter referensi — tanpa sub-drop/braam/impact/whoosh sinematik; tiap SFX sebab visual",
+        "Backsound sesuai tema, volume STATIS kecil tanpa ducking, musik ±15-17 dB di bawah VO; VO tidak pernah di-duck",
+        "Loudness final ≈ -16 LUFS, true peak ≈ -1,5 dBFS"
+      ],
+      "audio": "Satu voiceover Indonesia (prefer perempuan, default Serena), VO dominan tidak pernah di-duck. Referensi praktis tanpa bed musik kontinu; SFX hit UI lembut pop/ding diskret. Backsound royalty-free sesuai tema volume statis kecil. Loudness ≈ -16 LUFS.",
+      "fonts": {
+        "sans": "Plus Jakarta Sans (400/600/700/800) — judul extra-bold, isi kartu, caption",
+        "script": "Playfair Display Italic (600/700) — kata kunci miring putih di pil biru/teal + kutipan penutup",
+        "mono": "SF Mono / Cascadia Code / Consolas — path, nama file, baris memo",
+        "files": "templates/lunare/fonts/ (SIL OFL 1.1, boleh masuk git)"
+      }
     }
   },
   "thumbnail": {
@@ -63,7 +123,7 @@
       "width": 1080,
       "height": 1920
     },
-    "style": "Referensi thumbnail Tamayo 9 Des 2026 (contoh 'RESTful API'): kuas biru + kuas putih, kata kunci merah, poin ceklis hijau, badge kuning, gelombang biru.",
+    "style": "Thumbnail dibuat SETELAH video selesai. Dua gaya terbukti: (a) duel/konflik karakter hasil generate gambar — dua kubu karakter berhadapan perang/duel + teks hook besar putih outline hitam, kata pembuka di kuas kuning, kata kunci merah (contoh 'DISNEY HAMPIR BUNUH PIXAR'); (b) wajah asli paling ekspresif BESAR + teks hook (referensi Nokia 'KENAPA NOKIA BISA KALAH SAING!?': kata tanya di kuas kuning, kata kunci merah). Layout kuas biru di bawah ini adalah opsi lama (referensi 'RESTful API' 9 Des 2026).",
     "background": {
       "gradient": [
         "#050D1F",
@@ -143,10 +203,11 @@
       }
     },
     "rules": [
-      "Satu still 1080x1920 per video — angka hook + judul hook + foto BUKTI + poin ceklis + badge.",
-      "Tanpa watermark, tanpa label bagian (HOOK, PENUTUP, dst.), tanpa progress bar.",
-      "Angka di thumbnail = angka yang diucapkan di narasi.",
-      "Poin ceklis jujur dari naskah, maks 3.",
+      "Satu still 1080x1920 per video, dibuat SETELAH MP4 final jadi.",
+      "Gaya (a) duel karakter generate / (b) wajah ekspresif besar + teks hook; opsi lama kuas biru: angka hook + judul hook + foto BUKTI + poin ceklis + badge.",
+      "Tanpa watermark, tanpa label produksi (HOOK, PENUTUP, dst.), tanpa progress bar.",
+      "Teks/angka di thumbnail jujur terhadap isi video; angka = yang diucapkan narasi.",
+      "Poin ceklis jujur dari naskah, maks 3 (opsi lama).",
       "QA keterbacaan di 270x480 sebelum kirim."
     ],
     "fonts": {
@@ -184,8 +245,9 @@
       "optional": true
     },
     "rules": [
-      "Caption posting BEDA dengan caption bakar (subtitle kata-per-kata di dalam video).",
+      "Caption posting BEDA dengan caption bakar karaoke (subtitle potongan pendek di dalam video).",
       "Judul posting = judul video — jangan klaim hal berbeda dari isi video.",
+      "Atribusi lisensi CC (musik/foto) dicantumkan di caption/deskripsi saat posting.",
       "Jangan edit caption.txt langsung — file itu hasil scripts/make-caption.py."
     ]
   }

@@ -58,7 +58,7 @@ Salinan struktur `src/` proyek MU Glazer ("Glazer Bikin MU Puasa Gelar
 1. Salin folder ini ke `app/src/` (sudah dilakukan `new-video.sh`).
 2. Tulis `SCRIPT.md` baru (naskah + angka kunci + visual beat per baris)
    dan ACC Tamayo.
-3. Isi `public/audio/L01.mp3` dst. (ElevenLabs Saos Cocol, per baris).
+3. Isi `public/audio/L01.mp3` dst. (ElevenLabs per baris, default Serena (prefer suara perempuan)).
 4. Tulis `src/timing-input.json` baru (scene + baris per scene), lalu:
    `python3 <skill>/scripts/make-timing.py --input src/timing-input.json --audio-dir public/audio --out src/timing.json`
 5. `python3 <skill>/scripts/align_words.py --app-dir .` (buat `words.json`).

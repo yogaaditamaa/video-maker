@@ -812,34 +812,76 @@ export const StadiumCutaway: React.FC<{at: number}> = ({at}) => {
   );
 };
 
-// ---------------- Caption kata-per-kata (ala hamdadi) ----------------
+// ---------------- Caption karaoke potongan pendek ----------------
 
 type Word = {w: string; f0: number; f1: number};
 const WORDS = wordsData as unknown as Record<string, Word[]>;
 
-// Caption bawah: kata-kata yang sudah terucap (jendela 9 kata terakhir),
-// kata terbaru di-highlight blok merah-marun. ALL CAPS.
+// Caption bawah gaya karaoke (revisi Tamayo 10 Des 2026 di Nokia):
+// seluruh POTONGAN tampil utuh (maks ~73 karakter, maks 2 baris,
+// font 38-46px), kata aktif di-highlight kuning #FFD400 bergerak
+// mengikuti ucapan, kata lain putih. BUKAN rolling-window jendela
+// kata terakhir highlight marun (ditolak Tamayo), bukan kata-per-kata
+// tampil satu-satu. Pecah potongan hanya di batas antar kata; jangan
+// pecah di tengah frasa angka atau setelah kata fungsi
+// (di/ke/dari/dan/yang); jangan seberangi batas kalimat.
+// Tabel CHUNKS di bawah adalah CONTOH Nokia — WAJIB dihitung ulang
+// per video (dynamic programming + verifikasi lebar piksel).
+// Format: [indeks kata awal, indeks kata akhir (eksklusif), fontSize].
+const CHUNKS: Record<string, Array<[number, number, number]>> = {
+  // L01: [[0, 4, 46], [4, 17, 42], [17, 22, 46], [22, 24, 46]], // contoh Nokia
+};
+
+// Fallback bila CHUNKS baris ini belum dihitung: pecah otomatis
+// per ~60 karakter di batas kata (tetap maks 2 baris di font 42).
+const autoChunks = (ws: Word[]): Array<[number, number, number]> => {
+  const chunks: Array<[number, number, number]> = [];
+  let start = 0;
+  let len = 0;
+  for (let i = 0; i < ws.length; i++) {
+    const wlen = ws[i].w.replace(/[.,?!:;—]/g, '').length + 1;
+    if (len + wlen > 60 && i > start) {
+      chunks.push([start, i, 42]);
+      start = i;
+      len = 0;
+    }
+    len += wlen;
+  }
+  chunks.push([start, ws.length, 42]);
+  return chunks;
+};
+
 export const Caption: React.FC<{lineId: string | null; frame: number}> = ({lineId, frame}) => {
   if (!lineId) {
     return null;
   }
   const ws = WORDS[lineId];
-  if (!ws) {
+  if (!ws || ws.length === 0) {
     return null;
   }
-  const shown = ws.filter((w) => w.f0 <= frame);
-  if (shown.length === 0) {
-    return null;
+  // Kata yang sedang diucapkan; frame di jeda antar kata -> tahan
+  // highlight di kata terakhir yang sudah mulai diucapkan.
+  let activeIdx = -1;
+  for (let i = 0; i < ws.length; i++) {
+    if (frame >= ws[i].f0 && frame <= ws[i].f1) {
+      activeIdx = i;
+      break;
+    }
+    if (frame >= ws[i].f0) {
+      activeIdx = i;
+    }
   }
-  const win = shown.slice(-8);
-  const current = win[win.length - 1];
+  const chunks = CHUNKS[lineId] ?? autoChunks(ws);
+  const chunk =
+    chunks.find(([s, e]) => activeIdx >= s && activeIdx < e) ?? chunks[0];
+  const [cStart, cEnd, fontSize] = chunk;
   return (
     <div
       style={{
         position: 'absolute',
         top: 1320,
-        left: 72,
-        right: 72,
+        left: 48,
+        right: 48,
         minHeight: 140,
         display: 'flex',
         alignItems: 'flex-start',
@@ -850,27 +892,28 @@ export const Caption: React.FC<{lineId: string | null; frame: number}> = ({lineI
     >
       <div
         style={{
-          fontSize: 46,
+          fontSize,
           fontWeight: 900,
-          lineHeight: 1.3,
+          lineHeight: 1.35,
           textTransform: 'uppercase',
           color: H.white,
         }}
       >
-        {win.map((w, i) => {
-          const isCurrent = w === current;
+        {ws.slice(cStart, cEnd).map((w, k) => {
+          const i = cStart + k;
+          const isActive = i === activeIdx;
           return (
             <React.Fragment key={`${w.f0}-${i}`}>
               <span
                 style={
-                  isCurrent
-                    ? {background: H.maroon, color: '#FFFFFF', padding: '2px 10px', borderRadius: 8}
-                    : {padding: '2px 6px'}
+                  isActive
+                    ? {color: H.yellow, textShadow: '0 0 18px rgba(255,212,0,0.45)'}
+                    : undefined
                 }
               >
                 {w.w.replace(/[.,?!:;—]/g, '')}
               </span>
-              {i < win.length - 1 ? ' ' : null}
+              {k < cEnd - cStart - 1 ? ' ' : null}
             </React.Fragment>
           );
         })}

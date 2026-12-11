@@ -13,8 +13,10 @@ dianalisis 8 Des 2026.
 - Yang bergerak: kursor panah putih, mockup UI, counter angka, grafik batang,
   kartu-kartu. **Kamera statis**, pergantian adegan hard cut per langkah.
 - Teks sans-serif extra-bold, **ALL CAPS**. Dua lapis teks: judul adegan di
-  atas, caption besar kata-per-kata di bawah, kata terbaru di-highlight blok
-  merah-marun.
+  atas, caption karaoke potongan pendek di bawah (seluruh potongan tampil,
+  kata aktif di-highlight kuning `#FFD400` bergerak mengikuti ucapan —
+  revisi Tamayo di Nokia, 10 Des 2026; bukan jendela kata terakhir
+  highlight marun lagi).
 - Label langkah: pil kuning berisi teks hitam ("STEP 1", "3/8", "HASILNYA").
 - Kotak instruksi berbingkai emas di atas caption / di bawah visual.
 - Mockup UI **digambar sebagai komponen** (editor, kwitansi, toggle, folder),
@@ -27,8 +29,8 @@ dianalisis 8 Des 2026.
 | Peran | Warna |
 | Latar | Hitam pekat `#0A0A0C`, gradasi ke charcoal `#141417` |
 | Panel/kartu | Gelap `#1B1B1F`, border `#2E2E36` |
-| Kuning | `#FFD400` — pil STEP, label, angka kunci |
-| Merah-marun | `#8B1A1A` — highlight kata caption |
+| Kuning | `#FFD400` — pil STEP, label, angka kunci, highlight kata aktif caption karaoke |
+| Merah-marun | `#8B1A1A` — sapuan cahaya background / aksen (bukan highlight caption lagi) |
 | Merah | `#EF4444` — uang keluar / hal negatif |
 | Hijau | `#22C55E` — toggle ON / stempel LUNAS |
 | Emas | `#C9A227` — border GoldBox, teks `#FDE68A` |
@@ -37,8 +39,8 @@ dianalisis 8 Des 2026.
 ## Tipografi
 
 - Judul adegan: putih, 900, ALL CAPS, 64px, 1-2 baris, `nowrap` per baris.
-- Caption bawah: putih, 900, ALL CAPS, 46px, 2 baris maks, kata terbaru
-  ber-background merah-marun.
+- Caption bawah: putih, 900, ALL CAPS, 38-46px, maks 2 baris per potongan,
+  kata aktif highlight kuning `#FFD400` (tanpa kotak background).
 - Label kecil (judul panel): abu `#9CA3AF`, 800, 30px, letter-spacing 3.
 - Angka raksasa: 900, 110-250px, kuning/merah/putih sesuai makna.
 
@@ -51,7 +53,7 @@ dianalisis 8 Des 2026.
   tampil di layar sejak 9 Des 2026).
 - Visual: y 470-1300 — mockup/kartu/grafik/foto. Tiap scene 3-6 visual beat
   yang muncul berurutan mengikuti narasi (pop/spring, bukan sekaligus).
-- Caption: y 1320-1470 — kata-per-kata, jendela 8 kata terakhir.
+- Caption: y 1320-1470 — karaoke potongan pendek (maks ~73 karakter, maks 2 baris).
 - Zona mati: atas 220px, bawah 440px — jangan taruh teks/wajah penting di sana.
 
 ## Grammar scene
@@ -72,7 +74,7 @@ dianalisis 8 Des 2026.
 8. **Penutup** — 2 kartu pemilik + bar pembagian + toggle + foto bukti +
    kartu kesimpulan berbingkai emas (overlay di baris penutup).
 
-## Caption kata-per-kata (pipeline wajib)
+## Caption karaoke potongan pendek (pipeline wajib)
 
 1. Transkrip kata + timestamp dari audio narasi dengan **faster-whisper**
    (model `base`, sudah ter-cache di VM; `word_timestamps=True`, bahasa `id`).
@@ -84,12 +86,20 @@ dianalisis 8 Des 2026.
    rata dalam rentang waktunya. Lihat `projects/mu-glazer-hamdadi/align_words.py`.
 4. Hasil: `src/words.json` — `{L01: [{w, f0, f1}, ...]}` frame video absolut
    30fps, dihitung dari `timing.json`.
-5. Komponen `Caption` menampilkan jendela 8 kata terakhir yang sudah terucap,
-   kata terbaru highlight marun. Main.tsx menahan caption 30 frame setelah
-   tiap baris berakhir (jeda antar baris).
-6. **Varian captions on/off (8 Des 2026):** preset ini mendukung dua varian —
-   ber-caption (`TemplateFilm`, `Main` default) dan TANPA caption bakar
-   (`TemplateFilmNoSub`, `Main captions={false}` — subtitle dibuat di TikTok).
+5. Komponen `Caption` menampilkan karaoke potongan pendek: seluruh
+   potongan tampil utuh (maks ~73 karakter, maks 2 baris, font 38-46px),
+   kata aktif di-highlight kuning `#FFD400` bergerak mengikuti ucapan
+   (frame jatuh di jeda antar kata → tahan kata terakhir). Pecah potongan
+   hanya di batas antar kata; jangan pecah di tengah frasa angka atau
+   setelah kata fungsi; jangan seberangi batas kalimat. Tabel `CHUNKS`
+   dihitung per video (dynamic programming + verifikasi lebar piksel).
+   BUKAN rolling-window/jendela kata terakhir (ditolak Tamayo di Nokia,
+   10 Des 2026) dan bukan kata-per-kata tampil satu-satu. Main.tsx
+   menahan caption 30 frame setelah tiap baris berakhir.
+6. **Varian captions on/off:** caption karaoke default MENYALA (keputusan
+   Tamayo sejak Nokia, 10 Des 2026). Varian TANPA caption bakar
+   (`TemplateFilmNoSub`, `Main captions={false}` — subtitle dibuat di
+   TikTok) hanya kalau Tamayo minta.
    Caption di-render global di `Main.tsx`, jadi satu flag mematikan semuanya;
    semua grafis scene (judul, GoldBox, panel, foto) tidak berubah.
    **Pil STEP / penomoran langkah TIDAK dipakai untuk video pembahasan/cerita**
@@ -117,21 +127,26 @@ dianalisis 8 Des 2026.
 - Angka di layar harus sama dengan yang diucapkan narasi.
 - **Jangan tampilkan label bagian (HOOK, PENUTUP, dst.) di layar** —
   penanda internal produksi saja (tetap ditulis di SCRIPT.md).
-- **Progress bar + waktu di atas SELALU tampil** — bar kuning + teks
-  "M:SS / M:SS", loading dari detik 0 sampai habis (lihat bawah).
-- **Thumbnail: satu still 1080x1920 per video** — judul hook + angka
-  terbesar + foto BUKTI; tanpa watermark, tanpa label bagian, tanpa
-  progress bar; QA keterbacaan di 270x480 (lihat bawah).
+- **Progress bar + waktu di atas SELALU tampil DI GAYA INI** — bar kuning +
+  teks "M:SS / M:SS", loading dari detik 0 sampai habis (lihat bawah).
+  Gaya lunareaii TANPA progress bar.
+- **Thumbnail: satu still 1080x1920 per video, dibuat SETELAH video
+  selesai** — gaya terbukti: duel/konflik karakter hasil generate atau
+  wajah ekspresif besar + teks hook (lihat SKILL.md aturan 17); layout
+  kuas biru di bawah adalah opsi lama. Tanpa watermark, tanpa label
+  produksi, tanpa progress bar; QA keterbacaan di 270x480.
 - **Cek judul terpanjang di still full-res sebelum delivery** — font di
   render full-res lebih lebar dari preview 0,5x (pelajaran v1 diorama:
   judul S1 terpotong di full-res padahal aman di preview).
 - Durasi video = durasi audio nyata (timing.json dari make-timing.py),
   bukan estimasi naskah.
 
-## Progress bar + waktu di atas (9 Des 2026)
+## Progress bar + waktu di atas (9 Des 2026 — HANYA gaya hamdadi)
 
 Revisi Tamayo setelah video MU: penonton harus selalu tahu video sudah
 berjalan sejauh mana — seperti loading proses dari detik 0 sampai habis.
+Aturan ini khusus hamdadi-dark-motion; gaya lunareaii tanpa progress bar
+(referensinya tidak punya).
 
 - **Posisi:** strip atas, y 48-96 (zona mati atas — tidak bertabrakan
   dengan header y 232+). Margin x 60.
@@ -141,13 +156,19 @@ berjalan sejauh mana — seperti loading proses dari detik 0 sampai habis.
 - **Waktu:** teks di kanan, di atas bar — format "M:SS / M:SS"
   (jalan / total), putih tebal 28px, letter-spacing 2. Contoh: "0:23 / 1:42".
 - **Implementasi:** komponen `ProgressBar` di `hamdadi.tsx`, di-render di
-  `Main.tsx` (di atas semua scene, zIndex 20). Tampil di SEMUA komposisi
-  (ber-caption, tanpa caption, final) — tidak ada varian tanpa progress bar.
+  `Main.tsx` (di atas semua scene, zIndex 20). Tampil di semua komposisi
+  gaya hamdadi (ber-caption, tanpa caption, final).
 - **QA:** bandingkan dua still dari detik berbeda — lebar bar + angka waktu
   HARUS beda. Kalau bar tidak bergerak, ada yang salah dengan
   `totalFrames` / timing.json.
 
-## Thumbnail (9 Des 2026 — restyle ke referensi Tamayo)
+## Thumbnail gaya kuas biru (9 Des 2026 — OPSI LAMA)
+
+Thumbnail dibuat SETELAH video selesai. Gaya terbukti terbaru (11 Des
+2026): (a) duel/konflik karakter hasil generate gambar + teks hook
+besar (kata pembuka kuas kuning, kata kunci merah), (b) wajah asli
+paling ekspresif BESAR + teks hook (referensi Nokia). Layout kuas biru
+di bawah ini tetap boleh sebagai opsi lama.
 
 Satu still 1080x1920 per video, cover TikTok / Shorts — BUKAN potongan
 frame video, melainkan komposisi yang didesain khusus (video MU tidak
@@ -209,8 +230,9 @@ kuning, gelombang biru di bawah.
 ## Caption posting (9 Des 2026)
 
 Tiap video keluar dengan `caption.txt` — teks yang ditempel saat upload
-ke TikTok / YouTube Shorts. BEDA dengan caption bakar (subtitle
-kata-per-kata di dalam video).
+ke TikTok / YouTube Shorts. BEDA dengan caption bakar karaoke (subtitle
+potongan pendek di dalam video). Atribusi lisensi CC (musik/foto)
+dicantumkan di caption/deskripsi saat posting.
 
 - **Isi:** judul posting (= judul video yang sudah ACC, maks 100
   karakter) + 5-8 hashtag spesifik topik + 1 kalimat CTA opsional
@@ -228,7 +250,13 @@ kata-per-kata di dalam video).
 - **Paket kirim = 3 file:** `<judul>.mp4` + `thumbnail.jpg` +
   `caption.txt`. Jangan kirim video tanpa dua temannya.
 
-## v3 — blend house style Tamayo (8 Des 2026)
+## v3 — blend house style Tamayo (8 Des 2026, CATATAN SEJARAH)
+
+> Aturan audio di bagian v3/v2 di bawah (narasi di-duck, backsound
+> di-duck/fade) SUDAH DIGANTI aturan 11 Des 2026: VO tidak pernah
+> di-duck, backsound sesuai tema volume STATIS kecil tanpa ducking,
+> SFX disamakan karakter referensi, loudness ≈ -16 LUFS. Lihat
+> SKILL.md aturan 6-8 + 11. Bagian ini disimpan sebagai sejarah gaya.
 
 Evolusi preset hamdadi-dark-motion menjadi **style sendiri Tamayo**:
 kawin silang gaya hamdadi + transisi/movement dari dua referensi TikTok
@@ -272,10 +300,14 @@ Dipakai pertama kali di `projects/mu-glazer-hamdadi/` komposisi
    airhorn, sad trombone, boing, suara kentut, teriakan, efek kartun
    lebay). Pop hanya di beat BESAR (panel, kartu, grafik, GoldBox) —
    grup berulang (8 manajer, 13 trofi) cukup SATU pop di awal grup.
-   Narasi di-duck -6 dB (volume 0,5) selama jendela singkat tiap SFX.
+   (Sejarah: narasi sempat di-duck -6 dB di v3 — DIGANTI: VO tidak
+   pernah di-duck.)
    Daftar event: `app/src/sfx.ts` (frame absolut dari timing.json).
-5. **Backsound:** musik latar royalty-free SANGAT RENDAH — volume 0,09
-   (≈ -21 dB di bawah dialog), fade-in 1 dtk, fade-out 3 dtk terakhir.
+5. **Backsound (sejarah v3):** musik latar royalty-free SANGAT RENDAH —
+   volume 0,09, fade-in 1 dtk, fade-out 3 dtk terakhir. DIGANTI aturan
+   11 Des 2026: lagu sesuai tema, volume STATIS kecil dari awal sampai
+   akhir tanpa ducking/fade naik-turun (fade ≤0,3 dtk di ujung akhir
+   hanya anti-klik), musik ±15-17 dB di bawah VO.
    Pilihan pertama: "Echoes" — Andrew Ev (Mixkit Free License, tanpa
    atribusi, 3:46, drone atmosferik). Catatan jujur: audio video
    referensi nzstudio/lunareaii TIDAK bisa diverifikasi (browser tidak
@@ -313,7 +345,8 @@ di tengah transisi (staggered overlap v3). Perubahan:
   diagonal kuning (loop 30 dtk) dan maroon (loop 40 dtk), frame-driven,
   independen dari pergantian scene — tidak pernah reset/lompat.
 - **Audio VO-first**: narasi TIDAK PERNAH di-duck (selalu volume 1,0);
-  backsound di-duck 0,5x saat SFX; semua volume SFX diturunkan
+  (sejarah: backsound sempat di-duck 0,5x saat SFX — DIGANTI volume
+  statis tanpa ducking, 11 Des 2026); semua volume SFX diturunkan
   (pop 0,2–0,25, whoosh 0,25, ding/shutter 0,22, impact 0,28,
   sub-drop/braam 0,25). QA terukur 44 jendela SFX: VO dominan di semua
   momen, tidak ada kata yang tertutup SFX (detail di NOTES.md proyek).

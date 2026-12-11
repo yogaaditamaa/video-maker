@@ -13,8 +13,11 @@ kamu menentukan apakah video ini bisa dipercaya atau tidak.
    2005–2023), gelar terakhir 2013, 8 manajer permanen, belanja £1,275 M,
    stadion tanpa renovasi besar sejak 2006, Ratcliffe 25% Feb 2024.
    **JANGAN ubah angka tanpa cek ulang sumbernya.**
-2. **Judul:** clickbait tapi JUJUR — hanya klaim hal yang benar-benar ada
-   di video. Maks 60 karakter. Tulis kenapa judul itu kuat dalam 1 baris.
+2. **Judul:** FENOMENAL / to-the-point ala "Rise and Fall of NOKIA" —
+   pendek, langsung konflik + angka, JANGAN berbunyi menjelaskan dua
+   brand, TANPA titik dua. Clickbait tapi JUJUR — hanya klaim hal yang
+   benar-benar ada di video. Tulis kenapa judul itu kuat dalam 1 baris.
+   Bila Tamayo minta poles: buat 10 opsi Bahasa Indonesia.
 3. **Logline:** 1-2 kalimat (siapa, mau apa, halangan apa, twist-nya apa).
 4. **Storyline:** 8 scene untuk 90-110 detik (6 scene untuk 60-75 detik).
    Satu baris naskah = satu scene (dua baris boleh digabung kalau timing
@@ -45,7 +48,9 @@ Format tabel (lihat contoh lengkap di `projects/contoh-mu-glazer/SCRIPT.md`):
 ## Caption posting (draft di Tahap 1, ditulis di Tahap 5)
 
 Caption posting = teks yang ditempel saat upload ke TikTok / YouTube
-Shorts. BEDA dengan caption bakar (subtitle kata-per-kata di dalam video).
+Shorts. BEDA dengan caption bakar karaoke (subtitle potongan pendek di
+dalam video). Atribusi lisensi CC (musik/foto) dicantumkan di
+caption/deskripsi saat posting.
 
 - **Isi:** judul posting (= judul video yang sudah ACC, maks 100
   karakter) + 5-8 hashtag spesifik topik + 1 kalimat CTA opsional
@@ -64,8 +69,11 @@ Shorts. BEDA dengan caption bakar (subtitle kata-per-kata di dalam video).
 
 ## Voice Map
 
-Satu suara untuk semua baris (VO TETAP): Saos Cocol, ElevenLabs
-R86jddkroI9bJwXFfjsr, Similarity 0.75. Stability per baris ditulis di tabel
+Satu suara untuk semua baris. Preferensi Tamayo: suara PEREMPUAN —
+default **Serena "Calm, Warm, Gentle"** (ElevenLabs, Indonesian,
+Narration/Storytelling; voice ID ambil via My Voices > Serena > More
+actions > Copy voice ID). Alternatif: Saos Cocol (R86jddkroI9bJwXFfjsr).
+Similarity 0.75. Stability per baris ditulis di tabel
 (rendah = lebih ekspresif, tinggi = lebih stabil/faktual; contoh MU:
 L05 paling ekspresif 0.40, L02 paling faktual 0.60).
 

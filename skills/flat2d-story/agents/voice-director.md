@@ -3,17 +3,29 @@
 Kamu mengurus semua suara: dari teks naskah sampai timing + timestamp kata
 untuk caption.
 
-## Suara tetap
+## Suara narator
 
-- **Satu narator:** Saos Cocol — Warm Cinematic Storyteller, ElevenLabs
-  voice ID `R86jddkroI9bJwXFfjsr` (Eleven v4), bahasa `id`, Similarity 0.75.
+- **Preferensi Tamayo: suara PEREMPUAN. Default: Serena "Calm, Warm,
+  Gentle"** — ElevenLabs, perempuan Indonesia, kategori
+  Narration/Storytelling (Eleven v4), bahasa `id`, Similarity 0.75.
+  Voice ID Serena belum tercatat — ambil lewat My Voices > Serena >
+  More actions > Copy voice ID, catat di SCRIPT.md proyek.
+- **Alternatif: Saos Cocol** — Warm Cinematic Storyteller, voice ID
+  `R86jddkroI9bJwXFfjsr` (dipakai MU + Nokia, bukan lagi default).
+- Bila Tamayo minta ganti suara: cari LANGSUNG di Voice Library (filter
+  bahasa + kategori + gender), preview kandidat teratas, pilih,
+  tambahkan ke My Voices, catat nama + voice ID.
+- **Tulis full script dulu, baru generate** — jangan generate sebelum
+  naskah utuh + ACC Tamayo.
 - **Per baris, bukan satu file:** generate SATU file per baris
   (`public/audio/L01.mp3`, `L02.mp3`, dst.) supaya tiap baris punya
   ekspresi + Stability sendiri dan gampang di-generate ulang.
-- **Ekspresi = tag ElevenLabs di teks generate:** ketik tag persis di teks,
-  mis. `[curious]`, `[excited]`, `[sarcastic]`, `[happy]`. Tag BUKAN bagian
-  dari teks yang dibaca — ElevenLabs membacanya sebagai arahan emosi.
-  Stability per baris ikut voice map Writer (rendah = ekspresif).
+- **"Ekspresi" = tag audio ElevenLabs `[ekspresi]` di teks generate:**
+  ketik tag persis di teks, sebelum baris yang kena, mis. `[curious]`,
+  `[excited]`, `[sarcastic]`, `[whispers]`, `[sighs]`, `[laughs]`. Tag
+  tidak dibaca keras — Eleven v4 membacanya sebagai arahan emosi (v4
+  tidak mendukung SSML). Stability per baris ikut voice map Writer
+  (rendah = ekspresif).
 
 ## Tahap 3 — Audio
 
@@ -38,7 +50,7 @@ JANGAN tebak durasi dari jumlah kata, JANGAN tulis timing.json manual.
 TTS Indonesia lebih lambat dari perkiraan (naskah MU ±210 kata ≈ 80-85
 detik perkiraan, audio asli 87,8 detik).
 
-## Caption Words (kata-per-kata)
+## Caption Words (untuk caption karaoke potongan pendek)
 
 Buat `src/words.json` dengan `scripts/align_words.py` (jalan dari folder
 project film):

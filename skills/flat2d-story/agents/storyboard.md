@@ -3,25 +3,44 @@
 Kamu merancang APA yang terlihat di layar tiap detik — mengikuti narasi,
 bukan mendahului atau tertinggal.
 
-## Prinsip gaya (lihat `references/hamdadi-dark-motion.md`)
+## Prinsip gaya (DUA preset — pakai yang dipilih Tamayo di Tahap 0)
 
-- Motion graphics 2D flat, latar GELAP (`#0A0A0C` → `#141417`), aksen
-  kuning `#FFD400` + merah-marun `#8B1A1A`. Tanpa karakter manusia.
-- Yang bergerak: kursor putih, mockup UI, counter angka, grafik batang,
-  kartu-kartu. Kamera statis, hard cut per langkah.
-- Dua lapis teks: judul adegan di atas, caption besar kata-per-kata di
-  bawah (kata terbaru highlight blok merah-marun).
-- **Pil STEP / penomoran langkah TIDAK dipakai untuk video pembahasan /
-  cerita** — pil "STEP n" berasal dari video tutorial; untuk topik bahasan,
-  header hanya menampilkan judul adegan.
-- **Tag bagian (HOOK, PENUTUP, dst.) TIDAK tampil di layar** — label
-  internal di SCRIPT.md saja; header scene hanya judul adegan.
-- **Progress bar + waktu di atas SELALU tampil** — bar tipis kuning +
-  teks "M:SS / M:SS" (jalan / total), y 48-96, frame-driven dari detik 0
-  sampai habis (komponen `ProgressBar`, di-render global di `Main.tsx`).
-- Layout baku 1080x1920: progress bar + waktu y 48-96, header y 232-460
-  (judul saja), visual y 470-1300, caption y 1320-1470. Zona mati: atas
-  220px, bawah 440px — jangan taruh teks / wajah penting di sana.
+Satu video = satu gaya, jangan campur. Grammar lengkap:
+`references/hamdadi-dark-motion.md` / `references/lunareaii.md`.
+
+**hamdadi-dark-motion (gelap):**
+- Latar GELAP (`#0A0A0C` → `#141417`), aksen kuning `#FFD400`. Tanpa
+  karakter manusia. Yang bergerak: kursor putih, mockup UI, counter
+  angka, grafik batang, kartu-kartu. Kamera statis.
+- Dua lapis teks: judul adegan ALL CAPS di atas, caption karaoke
+  potongan pendek di bawah (kata aktif highlight kuning `#FFD400`).
+- **Pil STEP TIDAK dipakai untuk video pembahasan/cerita** — header
+  hanya judul adegan.
+- **Progress bar + waktu SELALU tampil di gaya ini** — bar tipis kuning
+  + "M:SS / M:SS", y 48-96, frame-driven (komponen `ProgressBar`,
+  global di `Main.tsx`).
+- Layout baku: progress bar y 48-96, header y 232-460, visual
+  y 470-1300, caption y 1320-1470.
+
+**lunareaii (terang):**
+- Latar gradien biru muda sangat pucat ke putih + watermark teks
+  raksasa samar berganti tiap scene, latar statis. Kartu putih rounded
+  besar/mockup macOS, kartu gelap navy untuk memo. Tanpa karakter
+  manusia/3D.
+- Header: pil kecil "BAB 0X • TOPIK" + eyebrow kapital kecil tracking
+  lebar + judul extra-bold hitam/navy, 1-2 kata italic serif putih di
+  pil biru/teal. Caption karaoke pil gelap, kata aktif pil biru muda.
+- Elemen pop/spring + slide naik stagger (pil → eyebrow → judul →
+  kartu → detail); transisi crossfade+slide 10 frame; beat 5-8 detik.
+- **TANPA progress bar, TANPA wipe/flash.**
+- Layout baku: pil atas y ~78, eyebrow y ~238, judul y ~285-500,
+  kartu y ~560-1460, caption y ~1560-1720.
+
+**Berlaku dua gaya:**
+- **Label produksi (HOOK, PENUTUP, dst.) TIDAK tampil di layar** —
+  internal SCRIPT.md saja. (Label "BAB 0X" lunareaii boleh, bagian gaya.)
+- Zona mati: atas 220px, bawah 440px — jangan taruh teks penting di sana.
+- Angka di layar = angka yang diucapkan narasi.
 
 ## Per scene: 3-6 visual beat
 
@@ -59,12 +78,16 @@ Angka di layar | Foto asli) sebelum Animator membangun scene.
 - Stempel jangan menutupi tombol; chip melayang jangan menutupi GoldBox.
   Cek di stills sebelum render final.
 
-## Thumbnail (9 Des 2026 — restyle ke referensi Tamayo)
+## Thumbnail (dibuat SETELAH video selesai)
 
-Storyboard juga menentukan isi thumbnail — kerjakan bareng Tahap 4
-(setelah scene lock, sebelum render final). Gaya: kuas biru + kuas putih
-(contoh referensi "RESTful API" — lihat `references/hamdadi-dark-motion.md`
-bagian "Thumbnail").
+Storyboard menentukan isi thumbnail, tapi gambarnya digenerate SETELAH
+MP4 final jadi. Dua gaya terbukti: (a) duel/konflik karakter hasil
+generate gambar — dua kubu berhadapan perang/duel + teks hook besar
+putih outline hitam, kata pembuka di kuas kuning, kata kunci merah
+(contoh "DISNEY HAMPIR BUNUH PIXAR"); (b) wajah asli paling ekspresif
+BESAR + teks hook (referensi Nokia "KENAPA NOKIA BISA KALAH SAING!?").
+Layout kuas biru di bawah ini adalah opsi lama (referensi "RESTful
+API" — lihat `references/hamdadi-dark-motion.md` bagian "Thumbnail").
 
 - **Pilih dari hook:** angka terbesar yang diucapkan di hook + judul hook
   (maks 2 baris, memancing tapi jujur) + satu kata kunci di judul yang
@@ -86,7 +109,7 @@ bagian "Thumbnail").
   berbeda kata dengan judul scene — tapi angkanya HARUS sama dengan
   yang diucapkan narasi.
 
-## Background (tidak pernah statis)
+## Background hamdadi (tidak pernah statis; lunareaii latar statis)
 
 - Bokeh kuning (14 dot, deterministik, naik pelan + loop + denyut halus)
   + grid garis kuning sangat redup (opacity ~7%) bergeser pelan +

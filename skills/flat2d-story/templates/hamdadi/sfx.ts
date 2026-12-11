@@ -1,30 +1,22 @@
-// Daftar event SFX versi FINAL (v3 — blend house style).
+// Daftar event SFX — CONTOH dari proyek MU Glazer (gaya hamdadi).
+// Tulis ulang per video mengikuti beat visual + karakter referensi gaya.
 //
-// Aturan SFX (arahan Tamayo 8 Des 2026): HANYA SFX familiar/mainstream
-// yang umum di video explainer/TikTok — pop lembut, whoosh halus,
-// ding/chime singkat, shutter, thud pendek, sub-drop, braam. TIDAK BOLEH
-// SFX meme/cringe (vine boom, airhorn, sad trombone, boing, suara kentut,
-// teriakan, efek kartun lebay). Kalau ragu di satu momen, lebih baik
-// tidak pakai. Karena itu: pop dipakai hanya di beat BESAR (panel, kartu,
-// grafik, GoldBox), BUKAN tiap sub-elemen — 8 slot manajer dan 13 trofi
-// hanya dapat SATU pop di awal grupnya (pop tiap 4-8 frame akan terdengar
-// seperti mesin ketik). Narasi di-duck -6 dB (volume 0,5) selama jendela
-// `duck` tiap event.
+// Aturan SFX: HANYA SFX familiar/mainstream — pop lembut, whoosh halus,
+// ding/chime singkat, shutter, thud pendek. TIDAK BOLEH SFX meme/cringe
+// (vine boom, airhorn, sad trombone, boing, suara kentut, teriakan,
+// efek kartun lebay). Kalau ragu di satu momen, lebih baik tidak pakai.
+// Tiap SFX WAJIB sebab visual di frame itu; audit ulang tiap konsep
+// visual berubah. Karakter SFX disamakan dengan referensi gaya
+// (analisis audio referensi dulu; jangan salin sampelnya).
 //
-// REVISI v2 (8 Des 2026, arahan Tamayo: "VO JANGAN KECIL, SFX JANGAN
-// SAMPAI MENUTUPI VO"): aturan di atas DIBALIK — narasi TIDAK PERNAH
-// di-duck (selalu volume 1 di Main.tsx). Yang di-duck adalah BACKSOUND
-// (0,5x) selama jendela `duck`; volume SFX sendiri juga diturunkan
-// (whoosh 0,25, pop/ding/shutter 0,22, impact 0,28, sub-drop/braam 0,25).
-// Alasan (terukur): narasi mentah mean -22,4 dB / max -5,0 dB, SFX
-// mentah max -1,0 dB — di v3, narasi yang di-duck -6 dB kalah ~4 dB
-// dari SFX, jadi VO tenggelam. Di v2, puncak SFX ~-13..-17 dBFS,
-// mean ~6 dB di bawah narasi — SFX terdengar tapi tidak menutupi
-// satu kata pun.
+// Audio (aturan 11 Des 2026): VO TIDAK PERNAH di-duck (selalu volume 1).
+// Backsound sesuai tema, volume STATIS kecil dari awal sampai akhir —
+// TANPA ducking naik-turun (field `duck` di bawah adalah sisa format
+// lama, TIDAK dipakai Main.tsx lagi). Musik ±15-17 dB di bawah VO.
+// Loudness final ≈ -16 LUFS.
 //
-// Semua file di public/sfx/ — sumber + lisensi di NOTES.md.
+// Semua file di public/sfx/ — sumber + lisensi di NOTES.md proyek.
 // `frame` = frame video absolut (30fps). `dur` = panjang file dalam frame.
-// `duck` = berapa frame narasi di-duck setelah event mulai.
 import timing from './timing.json';
 import wordsData from './words.json';
 

@@ -12,18 +12,18 @@ import {Caption, H, ProgressBar} from './hamdadi';
 import {SFX_EVENTS} from './sfx';
 import {Scene1, Scene2, Scene3, Scene4, Scene5, Scene6, Scene7, Scene8} from './scenes';
 
-// Main gaya `hamdadi-dark-motion` — v3 FINAL (blend house style Tamayo).
+// Main gaya `hamdadi-dark-motion` (template flat2d-story).
 // 8 scene, satu <Sequence> + <Audio> per baris narasi (sinkron dari
-// timing.json). Caption kata-per-kata di-render global di sini (dari
-// words.json) supaya konsisten di semua scene, dengan hold 30 frame
-// setelah tiap baris berakhir.
+// timing.json). Caption karaoke potongan pendek di-render global di
+// sini (dari words.json) supaya konsisten di semua scene, dengan hold
+// 30 frame setelah tiap baris berakhir.
 // Prop `captions` (default true): false = varian TANPA caption bakar
 // (subtitle dibuat di TikTok) — semua grafis scene tetap tampil.
 // Prop `final` (default false): true = versi FINAL posting — transisi
 // staggered blur-in ala nzstudio, bokeh kuning + grid redup, SFX di
-// tiap beat besar, backsound "Echoes" sangat rendah, narasi di-duck
-// -6 dB saat SFX berbunyi. Tanpa `final`, semua itu mati (komposisi
-// lama tetap bisa di-render ulang as-is).
+// tiap beat besar, backsound sesuai tema volume STATIS kecil (tanpa
+// ducking), VO tidak pernah di-duck. Tanpa `final`, semua itu mati
+// (komposisi lama tetap bisa di-render ulang as-is).
 // Prop `v2` (default false): revisi v2 dari versi final — HANYA berlaku
 // bila `final` juga true. Transisi wipe SEQUENSIAL (scene lama keluar
 // penuh dulu, baru cover menyapu + scene baru terungkap — tidak ada
@@ -31,9 +31,11 @@ import {Scene1, Scene2, Scene3, Scene4, Scene5, Scene6, Scene7, Scene8} from './
 // dengan sapuan cahaya yang terus bergerak, dan audio: VO TIDAK
 // PERNAH di-duck (narasi selalu volume 1; yang diturunkan adalah
 // SFX/backsound).
-// CATATAN 9 Des 2026: SceneHeader tidak lagi menampilkan tag bagian
-// (HOOK, PENUTUP, dst. — label internal, bukan teks penonton), dan
-// ProgressBar + waktu "M:SS / M:SS" selalu tampil di atas.
+// CATATAN: SceneHeader tidak menampilkan label produksi (HOOK,
+// PENUTUP, dst. — internal, bukan teks penonton), dan ProgressBar +
+// waktu "M:SS / M:SS" selalu tampil di atas DI GAYA INI (lunareaii
+// tanpa progress bar). Loudness final ≈ -16 LUFS (loudnorm setelah
+// render / remix audio).
 const ALL_LINES = Object.values(timing.scenes).flatMap((s) => s.lines);
 
 const SCENES: React.FC<{frame: number}>[] = [Scene1, Scene2, Scene3, Scene4, Scene5, Scene6, Scene7, Scene8];
@@ -157,34 +159,17 @@ export const Main: React.FC<{captions?: boolean; final?: boolean; v2?: boolean}>
   const sweepX1 = -700 + ((frame % 900) / 900) * 2200;
   const sweepX2 = -900 + ((frame % 1200) / 1200) * 2400;
 
-  // ---- Audio v2 (arahan Tamayo 8 Des 2026): VO TIDAK PERNAH di-duck ----
-  // Dulu (v3): narasi turun ke 0,5 (-6 dB) selama jendela SFX — justru
-  // itu yang bikin VO tenggelam di bawah SFX (SFX mentah max -1,0 dB
-  // vs narasi max -5,0 dB; setelah duck, narasi kalah ~4 dB).
-  // Sekarang: narasi SELALU volume 1 (dominan, jelas). Yang diturunkan
-  // adalah BACKSOUND (0,5x) selama jendela SFX; volume SFX sendiri
-  // juga diturunkan di sfx.ts (whoosh 0,25, pop/ding 0,22, braam 0,25).
-  let bgDuck = 1;
-  if (final) {
-    for (const ev of SFX_EVENTS) {
-      if (frame >= ev.frame && frame < ev.frame + ev.duck) {
-        bgDuck = 0.5;
-        break;
-      }
-    }
-  }
-
-  // ---- Volume backsound (hanya saat final) ----
-  // "Echoes" — 0,09 (≈ -21 dB di bawah dialog volume 1), fade-in 1 detik,
-  // fade-out 3 detik terakhir. Konstan di bawah dialog (dialog nyaris
-  // tanpa jeda, jadi ducking dinamis tidak ada gunanya — dicatat di NOTES).
+  // ---- Audio: VO TIDAK PERNAH di-duck (selalu volume 1, dominan) ----
+  // Backsound (hanya saat final): lagu sesuai TEMA video, volume
+  // STATIS kecil dari awal sampai akhir — TANPA ducking naik-turun,
+  // tanpa swell jeda/penutup (aturan Tamayo 11 Des 2026). Atur BG_VOL
+  // sampai musik ±15-17 dB di bawah VO (ukur mean_volume trek vs VO;
+  // contoh Disney gain konstan 0,18 pada "Carefree" = ±16,7 dB di
+  // bawah VO). Fade out 9 frame (0,3 dtk) di ujung akhir hanya anti-klik.
+  const BG_VOL = 0.1;
   const bgVol = final
-    ? 0.07 *
-      interpolate(frame, [0, 30], [0, 1], {
-        extrapolateLeft: 'clamp',
-        extrapolateRight: 'clamp',
-      }) *
-      interpolate(frame, [timing.totalFrames - 90, timing.totalFrames], [1, 0], {
+    ? BG_VOL *
+      interpolate(frame, [timing.totalFrames - 9, timing.totalFrames], [1, 0], {
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp',
       })
@@ -210,13 +195,13 @@ export const Main: React.FC<{captions?: boolean; final?: boolean; v2?: boolean}>
     >
       {ALL_LINES.map((l) => (
         <Sequence key={l.id} from={l.start} durationInFrames={l.frames}>
-          {/* VO TIDAK PERNAH di-duck (v2) — selalu volume 1, dominan. */}
+          {/* VO TIDAK PERNAH di-duck — selalu volume 1, dominan. */}
           <Audio src={staticFile(`audio/${l.id}.mp3`)} volume={1} />
         </Sequence>
       ))}
       {final ? (
         <Sequence from={0} durationInFrames={timing.totalFrames}>
-          <Audio src={staticFile('audio/backsound.mp3')} volume={bgVol * bgDuck} />
+          <Audio src={staticFile('audio/backsound.mp3')} volume={bgVol} />
         </Sequence>
       ) : null}
       {final

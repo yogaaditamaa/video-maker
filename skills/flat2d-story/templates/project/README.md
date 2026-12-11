@@ -14,7 +14,7 @@ bash skills/flat2d-story/scripts/new-video.sh <nama-film>
 cd <nama-film>/app && npm install
 
 # 3. Isi SCRIPT.md (naskah + angka kunci + visual beat) dan ACC Tamayo,
-#    isi public/audio/L01.mp3 dst. (ElevenLabs Saos Cocol, per baris),
+#    isi public/audio/L01.mp3 dst. (ElevenLabs per baris, default Serena (prefer suara perempuan)),
 #    tulis src/scenes.tsx baru (lihat templates/hamdadi/README.md),
 #    lalu buat timing.json + words.json dari durasi audio asli:
 python3 ../../skills/flat2d-story/scripts/make-timing.py \
